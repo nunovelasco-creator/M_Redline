@@ -11,3 +11,6 @@ Original Redline 2.1.24 by cauliflowermossgrape and contributors (MIT, original 
 Candidate source: Store Sources > Add source > nunovelasco-creator/M_Redline > main. The fork contains other upstream apps; select only M_Redline. Central M_STORE requires eligible compiled release artifacts; this source commit does not create one.
 
 Validate parked: enable HUD, leave via Home/Back, confirm continuity and return, compare logs with other overlays disabled then one at a time; confirm OEM warnings and shutdown retain priority. No claim of fixed stutter until tested.
+
+## 2.1.26
+Approved M_Redline icon applied to app and Store catalog. 140×140 PNG, optimized for the Store tile. No functional changes.
