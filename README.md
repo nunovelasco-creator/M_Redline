@@ -1,3 +1,38 @@
+# M_Redline
+
+<!-- M-DOCS:BEGIN -->
+## Estado atual / Current status
+
+> Secção gerada automaticamente a partir do código, releases e catálogo. Não implica validação física no MGU. As secções descritivas abaixo mantêm o histórico do projeto.
+
+- **Última alteração na main:** [99391ff0](https://github.com/nunovelasco-creator/M_Redline/commit/99391ff03153d680b31135cd5867f5eb114bd1c8) — 2026-12-16
+- **Código e histórico:** [Commits](https://github.com/nunovelasco-creator/M_Redline/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_Redline/releases) · [Testes / Actions](https://github.com/nunovelasco-creator/M_Redline/actions)
+- **Base upstream registada:** [cbea8c2e](https://github.com/cauliflowermossgrape/idrive7-apps/commit/cbea8c2e111273fff600d40963b80b2e33fcfcc0)
+
+### Versões no código / Source versions
+
+| Componente | Versão | Fonte |
+|---|---|---|
+| M&#95;Redline | 2.1.26 | [Manifesto](https://github.com/nunovelasco-creator/M_Redline/blob/main/apps/redline/app.json) |
+
+### Publicações recentes / Recent releases
+
+Ainda não há releases versionadas publicadas neste repositório.
+- [Consultar versões efetivamente disponíveis na M_STORE](https://github.com/nunovelasco-creator/M_STORE#estado-atual--current-status)
+
+### Histórico recente / Recent changes
+
+- [99391ff0](https://github.com/nunovelasco-creator/M_Redline/commit/99391ff03153d680b31135cd5867f5eb114bd1c8) · 2026-12-16 — Automate README status and project homepage after changes and releases
+- [98aeadd8](https://github.com/nunovelasco-creator/M_Redline/commit/98aeadd8599d8390b94a6effae380cd341059900) · 2026-12-16 — Check upstream every 12 hours
+- [e5d51642](https://github.com/nunovelasco-creator/M_Redline/commit/e5d51642f64010a2b685cee8e186efd76f10c9a3) · 2026-12-16 — Enable immediate validation on workflow updates
+- [9e0316e9](https://github.com/nunovelasco-creator/M_Redline/commit/9e0316e9f642ab7a29e00af2cea471b7c5a09f19) · 2026-12-16 — Automate guarded Redline integration and publish verified packages
+- [f957d6ba](https://github.com/nunovelasco-creator/M_Redline/commit/f957d6ba76d769dbe553a91be2758705d5c4e22b) · 2026-12-16 — Add local immutable release package validation for automatic updates
+- [25f207cf](https://github.com/nunovelasco-creator/M_Redline/commit/25f207cfb07d42991ce8e5621cd7e4c573a489b3) · 2026-12-16 — Track accepted Redline upstream baseline
+- [5472b791](https://github.com/nunovelasco-creator/M_Redline/commit/5472b791f2b18d9bc9c38fc104301a12f31db47e) · 2026-12-16 — M&#95;Redline 2.1.26: approved M-style icon, no functional changes
+- [adec2128](https://github.com/nunovelasco-creator/M_Redline/commit/adec2128e163221a6e121443d51294b987f4cf35) · 2026-12-16 — Support SDK-free MGU Store distribution and include license notices
+
+<!-- M-DOCS:END -->
+
 **English** | [中文 (Chinese translation)](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [Русский (Russian translation)](README.ru.md) | [한국어 수정본](README.ko.md) | [Español](README.es.md)
 
 <h1 align="center">Idrive Custom Apps</h1>
