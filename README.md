@@ -38,23 +38,25 @@
 
 > Secção gerada automaticamente a partir do código, releases e catálogo. Não implica validação física no MGU. As secções descritivas abaixo mantêm o histórico do projeto.
 
-- **Última alteração na main:** [572b6520](https://github.com/nunovelasco-creator/M_Redline/commit/572b652088a39da88ac4c2613f06b00680bbd6b1) — 2026-12-16
+- **Última alteração na main:** [f40840a1](https://github.com/nunovelasco-creator/M_Redline/commit/f40840a1f21ab375c4ee651e34ba2896f1f4ba76) — 2026-12-16
 - **Código e histórico:** [Commits](https://github.com/nunovelasco-creator/M_Redline/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_Redline/releases) · [Testes / Actions](https://github.com/nunovelasco-creator/M_Redline/actions)
-- **Base upstream registada:** [cbea8c2e](https://github.com/cauliflowermossgrape/idrive7-apps/commit/cbea8c2e111273fff600d40963b80b2e33fcfcc0)
+- **Base upstream registada:** [24afb646](https://github.com/cauliflowermossgrape/idrive7-apps/commit/24afb6465027f4b4cb342251ae7ae306c8643086)
 
 ### Versões no código / Source versions
 
 | Componente | Versão | Fonte |
 |---|---|---|
-| M&#95;Redline | 2.1.27 | [Manifesto](https://github.com/nunovelasco-creator/M_Redline/blob/main/apps/redline/app.json) |
+| M&#95;Redline | 2.1.28 | [Manifesto](https://github.com/nunovelasco-creator/M_Redline/blob/main/apps/redline/app.json) |
 
 ### Publicações recentes / Recent releases
 
-Ainda não há releases versionadas publicadas neste repositório.
+- [v2.1.27](https://github.com/nunovelasco-creator/M_Redline/releases/tag/v2.1.27) — 2026-12-16
+- [Catálogo de instalação](https://github.com/nunovelasco-creator/M_Redline/releases/tag/catalog)
 - [Consultar versões efetivamente disponíveis na M_STORE](https://github.com/nunovelasco-creator/M_STORE#estado-atual--current-status)
 
 ### Histórico recente / Recent changes
 
+- [f40840a1](https://github.com/nunovelasco-creator/M_Redline/commit/f40840a1f21ab375c4ee651e34ba2896f1f4ba76) · 2026-12-16 — Integrate qualified M&#95;Redline 2.1.28 upstream HUD
 - [572b6520](https://github.com/nunovelasco-creator/M_Redline/commit/572b652088a39da88ac4c2613f06b00680bbd6b1) · 2026-12-16 — Release M&#95;Redline 2.1.27 with clearer launcher focus
 - [df2ae2b4](https://github.com/nunovelasco-creator/M_Redline/commit/df2ae2b4c5828e961ecfaa3375e22f9ce3a31398) · 2026-12-16 — Serialize README and upstream documentation jobs to prevent concurrent writes
 - [2743adda](https://github.com/nunovelasco-creator/M_Redline/commit/2743addac36918423d1e81e300715029278da836) · 2026-12-16 — docs: mirror original application documentation
@@ -62,7 +64,6 @@ Ainda não há releases versionadas publicadas neste repositório.
 - [99391ff0](https://github.com/nunovelasco-creator/M_Redline/commit/99391ff03153d680b31135cd5867f5eb114bd1c8) · 2026-12-16 — Automate README status and project homepage after changes and releases
 - [98aeadd8](https://github.com/nunovelasco-creator/M_Redline/commit/98aeadd8599d8390b94a6effae380cd341059900) · 2026-12-16 — Check upstream every 12 hours
 - [e5d51642](https://github.com/nunovelasco-creator/M_Redline/commit/e5d51642f64010a2b685cee8e186efd76f10c9a3) · 2026-12-16 — Enable immediate validation on workflow updates
-- [9e0316e9](https://github.com/nunovelasco-creator/M_Redline/commit/9e0316e9f642ab7a29e00af2cea471b7c5a09f19) · 2026-12-16 — Automate guarded Redline integration and publish verified packages
 
 <!-- M-DOCS:END -->
 
