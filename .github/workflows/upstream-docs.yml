@@ -11,7 +11,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: m-upstream-docs
+  group: m-project-docs
   cancel-in-progress: false
 jobs:
   mirror:
