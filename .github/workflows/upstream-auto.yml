@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/upstream-auto.yml'
+      - 'apps/redline/icon.png'
+      - 'apps/redline/app.json'
   schedule:
     - cron: '51 6,18 * * *'
 permissions:
@@ -34,6 +36,8 @@ jobs:
           python-version: '3.11'
       - name: Integrate only non-overlapping app and test changes
         id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           git clone --quiet --filter=blob:none https://github.com/cauliflowermossgrape/idrive7-apps.git /tmp/upstream
@@ -44,7 +48,10 @@ jobs:
           assert s['upstream']=='cauliflowermossgrape/idrive7-apps'
           def git(*args):
               return subprocess.check_output(['git','-C','/tmp/upstream',*args],text=True).strip()
-          old=s['commit']; head=git('rev-parse','HEAD')
+          old=s['commit']
+          if os.environ.get('GITHUB_EVENT_NAME') == 'push':
+              git('checkout','--detach',old)
+          head=git('rev-parse','HEAD')
           git('merge-base','--is-ancestor',old,head)
           paths=git('diff','--name-only',old,head).splitlines()
           relevant=[p for p in paths if p.startswith(('apps/redline/','kit/tools/test_redline'))]
@@ -52,7 +59,17 @@ jobs:
           if extra:
               raise SystemExit('Shared infrastructure/workflow/dependencies require review: '+str(extra))
           if not relevant:
-              print('No relevant upstream update.')
+              local=json.loads(Path('apps/redline/app.json').read_text())
+              version=local['version']
+              assert local['title']=='M_Redline' and local['id']=='redline'
+              assert re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+',version)
+              if subprocess.run(['gh','release','view','v'+version,'--repo',os.environ['GITHUB_REPOSITORY']],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode == 0:
+                  print('This Redline version is already published.')
+                  raise SystemExit(0)
+              Path('/tmp/candidate.patch').write_bytes(b'')
+              with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+                  for k,v in {'ready':'true','base':os.environ['GITHUB_SHA'],'source':old,'version':version}.items():
+                      print(f'{k}={v}',file=f)
               raise SystemExit(0)
           manifest='apps/redline/app.json'
           for p in relevant:
@@ -147,18 +164,20 @@ jobs:
         run: |
           set -euo pipefail
           git fetch origin main
-          test "$(git rev-parse origin/main)" = "$BASE_SHA"
+          git merge-base --is-ancestor "$BASE_SHA" origin/main
+          git diff --quiet "$BASE_SHA" origin/main -- . ':(exclude)README.md' ':(exclude)docs/upstream/**'
           if gh release view "v$VERSION" >/dev/null 2>&1; then
             echo "Version already exists; refusing overwrite"
             exit 1
           fi
-          git apply --index candidate/candidate.patch
+          if test -s candidate/candidate.patch; then git apply --index candidate/candidate.patch; fi
           python3 - <<'PY'
           import json,os,re,subprocess
           from pathlib import Path
           assert re.fullmatch(r'[0-9a-f]{40}',os.environ['SOURCE_SHA'])
           paths=subprocess.check_output(['git','diff','--cached','--name-only'],text=True).splitlines()
-          assert paths and all(p.startswith(('apps/redline/','kit/tools/test_redline')) for p in paths)
+          assert paths or os.environ['SOURCE_SHA']==json.loads(Path('upstream-sync-state.json').read_text())['commit']
+          assert all(p.startswith(('apps/redline/','kit/tools/test_redline')) for p in paths)
           assert not any(p.endswith('/icon.png') for p in paths)
           spec=json.loads(Path('apps/redline/app.json').read_text())
           assert spec['title']=='M_Redline' and spec['id']=='redline' and spec['version']==os.environ['VERSION']
@@ -205,5 +224,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add upstream-sync-state.json
-          git commit -m "Integrate qualified Redline upstream $SOURCE_SHA"
-          git push origin HEAD:main
+          if ! git diff --cached --quiet; then
+            git commit -m "Integrate qualified Redline upstream $SOURCE_SHA"
+            git rebase origin/main
+            git push origin HEAD:main
+          fi
