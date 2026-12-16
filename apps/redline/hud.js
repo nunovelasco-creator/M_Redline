@@ -970,7 +970,7 @@ function start(ctx, src) {
         [src.gearbox, src.knock, src.fuel].forEach((r) => { if (r) r.stop(); });
         if (src.electrical) { if (probe) src.electrical.start({}); else src.electrical.stop(); }
     };
-    const stopTimer = () => { if (timer) clearInterval(timer); timer = null; stopReads(); };
+    const stopTimer = () => { if (timer) timer.stop(); timer = null; stopReads(); };
 
     const dropLayer = safe('drop', () => { stopTimer(); dropNav(); dropSignals(); if (cr && layer) cr.drop(layer); layer = 0; shown = ''; hiddenLogged = false; navGiving = false; });
 
@@ -1194,6 +1194,12 @@ function start(ctx, src) {
     const CALL_BACK_MS = isNum(ctx.callBackMs) ? ctx.callBackMs : 2000;
     let callGiving = false, callBackAt = 0;
     const paused = () => !!target && (target.disabled || target.state === 'parked' || target.state === 'waiting' || target.state === 'unavailable');
+    const Perf = require('./m-pacing');
+    let stats = { accepted: 0, rejected: 0, unchanged: 0 };
+    const startTimer = () => Perf.start(tick, fps, monoMs, (s) => {
+        log.info('M_Redline HUD pacing: ' + JSON.stringify(Object.assign({}, s, stats)));
+        stats = { accepted: 0, rejected: 0, unchanged: 0 };
+    });
     const tick = safe('tick', () => {
         // cluster-render not up (lost, or not yet back): nothing is drawn, so nothing is read from the car either
         if (!cr || !cr.ready) { stopReads(); return; }
@@ -1279,16 +1285,20 @@ function start(ctx, src) {
         const f = frameData();
         // the same inputs draw the same frame: skip it (idle, a steady cruise, no rpm)
         const key = frameKey(f);
-        if (!first && key === lastKey) return;
-        lastKey = key;
+        if (!first && key === lastKey) { stats.unchanged++; return; }
         drawHud(cur, f);
+        let accepted;
         if (first) {
-            if (cr.pixels(layer, null, asBuffer(cur.d))) first = false;
+            accepted = cr.pixels(layer, null, asBuffer(cur.d));
         } else {
             const rs = changedBoxes(cur.d, prev.d, IW);
-            if (!rs.length) return;
-            cr.pixels(layer, rs, packRects(cur.d, IW, rs));
+            if (!rs.length) { lastKey = key; stats.unchanged++; return; }
+            accepted = cr.pixels(layer, rs, packRects(cur.d, IW, rs));
         }
+        // Never advance the diff baseline on a rejected update.
+        if (!accepted) { stats.rejected++; first = true; lastKey = ''; return; }
+        stats.accepted++;
+        first = false; lastKey = key;
         const t = prev; prev = cur; cur = t;
     });
 
@@ -1332,7 +1342,7 @@ function start(ctx, src) {
         claim.hold(!hidden);
         shown = 'tach';
         // (the gearbox unit is started by the tick, only while its readout shows)
-        timer = setInterval(tick, Math.round(1000 / fps()));
+        timer = startTimer();
         log.info('hud: tach on at ' + r.x + ',' + r.y + ' ' + r.w + 'x' + r.h);
     });
 
@@ -1380,7 +1390,7 @@ function start(ctx, src) {
 
     const HUD_KEYS = ['hud', 'hudSize', 'hudX', 'hudY', 'hudNavX', 'hudNavY', 'hudNav'];
     settings.onChange(safe('setting', (key) => {
-        if (key === 'hudFps' && timer) { clearInterval(timer); timer = setInterval(tick, Math.round(1000 / fps())); log.info('hud: ' + fps() + ' fps'); return; }
+        if (key === 'hudFps' && timer) { timer.stop(); timer = startTimer(); log.info('hud: ' + fps() + ' fps maximum'); return; }
         // the indicators' look: their layer made again (its size, place and colours) with the next frame
         if (/^hudInd/.test(key) || key === 'hudClockUnit') { dropSignals(); return; }
         if (HUD_KEYS.indexOf(key) < 0 && shown !== 'test') { first = true; return; }

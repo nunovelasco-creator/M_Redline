@@ -152,6 +152,13 @@ async function runRedline(ctx) {
         ctx.log = QuietLog.wrap(ctx.log);
         const { ui, settings, log } = ctx;
         migrateSettings(settings, log);
+        // Keep AUTOSTART and the independent HUD loop; never reopen MAIN on exit.
+        let wasVisible = !!(ui.isVisible && ui.isVisible('MAIN'));
+        if (ui.onVisible) ui.onVisible((name, visible) => {
+            if (name !== 'MAIN' || visible === wasVisible) return;
+            wasVisible = visible;
+            log.info('M_Redline: ' + (visible ? 'foreground' : 'background; HUD remains independent'));
+        });
         // engine profile (diesel / petrol): rev scale top and the Auto redline / cold limit
         const engine = new Engine({ settings, dataDir: ctx.dataDir, log });
         // gearbox oil temperature for the HUD (EGS over UDS, or BasicDataSet); polled only while the HUD is on
