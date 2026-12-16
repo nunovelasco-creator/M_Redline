@@ -3,7 +3,7 @@
 <!-- M-UPSTREAM-DOCS:BEGIN -->
 ## M_Redline — adaptação do projeto original
 
-**Origem:** [cauliflowermossgrape/idrive7-apps](https://github.com/cauliflowermossgrape/idrive7-apps) · [base aceite cbea8c2e1112](https://github.com/cauliflowermossgrape/idrive7-apps/commit/cbea8c2e111273fff600d40963b80b2e33fcfcc0)
+**Origem:** [cauliflowermossgrape/idrive7-apps](https://github.com/cauliflowermossgrape/idrive7-apps) · [base aceite 24afb6465027](https://github.com/cauliflowermossgrape/idrive7-apps/commit/24afb6465027f4b4cb342251ae7ae306c8643086)
 
 **Alterações específicas da nossa aplicação:** Nome e ícone M_Redline, gestão adaptativa de FPS do HUD e funcionamento em segundo plano. A prioridade de avisos BMW e o comportamento de segurança são preservados.
 
@@ -15,21 +15,20 @@
 
 - **Redline** — <b>On the centre screen</b><ul><li>Live Cockpit tach: rev bar, rpm, gear, speed and 12 shift lights.</li><li>Shift point: the lights, gear and a SHIFT prompt turn red (optional strobe and screen flash).</li><li>Grades every hand upshift aimed at the shift point (EARLY / SPOT ON / LATE / LIMITER), with a shift log and accuracy stats.</li><li>Cold-engine guard: a lower shift point until the oil is warm; optionally a yellow shift band on the rev bar when warm.</li><li>Oil, coolant and intake air temperatures.</li><li>Diesel and petrol defaults, read from the car; any of them can be set by hand.</li></ul><b>On the windscreen HUD</b>, by <a href="https://github.com/biscotit">@biscotit</a> (experimental, needs <a href="https://github.com/robertnisipeanu/idrive-apps">cluster-render</a>)<ul><li>Shift lights timed to your reaction, the gear with D / S / M, downshift arrows (every gear you can drop, or the best one), shift grades and up to four readouts.</li><li>KNOCK when the engine pulls timing, and your launch time (0-100 km/h or 0-60 mph) against your best.</li><li>Nine layouts, including three after BMW M's own HUDs (F80 M3/M4, G80 M3/M4, E60 M5).</li><li>Colour schemes, shift-light styles and gear font, set up on the <i>HUD looks</i> page with a live preview.</li><li>One HUD for every mode, or a Sport HUD and a Comfort / Eco Pro HUD of its own (or none in Comfort).</li><li>While the phone rings, the tach gives way to BMW's call card and comes back 2 s after.</li></ul><b>It learns your car</b> (shown, frozen or reset on the <i>Learned</i> page)<ul><li>The real rev limit, from the limiter.</li><li>A shift point per gear, from the torque curve and gear ratios.</li><li>Your reaction time, so the lights flash early enough.</li><li>Shifts the gearbox makes in D / S aren't graded or learned from.</li></ul>Details in <a href="apps/redline/README.md">apps/redline/README.md</a>.
 
-![Original redline screenshot](https://raw.githubusercontent.com/cauliflowermossgrape/idrive7-apps/cbea8c2e111273fff600d40963b80b2e33fcfcc0/docs/media/redline.gif)
+![Original redline screenshot](https://raw.githubusercontent.com/cauliflowermossgrape/idrive7-apps/24afb6465027f4b4cb342251ae7ae306c8643086/docs/media/redline.gif)
 
-![Original redline screenshot](https://raw.githubusercontent.com/cauliflowermossgrape/idrive7-apps/cbea8c2e111273fff600d40963b80b2e33fcfcc0/docs/media/redline-hud.webp)
+![Original redline screenshot](https://raw.githubusercontent.com/cauliflowermossgrape/idrive7-apps/24afb6465027f4b4cb342251ae7ae306c8643086/docs/media/redline-hud.webp)
 
-![Original redline screenshot](https://raw.githubusercontent.com/cauliflowermossgrape/idrive7-apps/cbea8c2e111273fff600d40963b80b2e33fcfcc0/docs/screens/redline.png)
+![Original redline screenshot](https://raw.githubusercontent.com/cauliflowermossgrape/idrive7-apps/24afb6465027f4b4cb342251ae7ae306c8643086/docs/screens/redline.png)
 
-![Original redline screenshot](https://raw.githubusercontent.com/cauliflowermossgrape/idrive7-apps/cbea8c2e111273fff600d40963b80b2e33fcfcc0/docs/media/redline_hud.gif)
+![Original redline screenshot](https://raw.githubusercontent.com/cauliflowermossgrape/idrive7-apps/24afb6465027f4b4cb342251ae7ae306c8643086/docs/media/redline_hud.gif)
 
-![Original redline screenshot](https://raw.githubusercontent.com/cauliflowermossgrape/idrive7-apps/cbea8c2e111273fff600d40963b80b2e33fcfcc0/docs/screens/redline_hud.png)
+![Original redline screenshot](https://raw.githubusercontent.com/cauliflowermossgrape/idrive7-apps/24afb6465027f4b4cb342251ae7ae306c8643086/docs/screens/redline_hud.png)
 
-![Original redline screenshot](https://raw.githubusercontent.com/cauliflowermossgrape/idrive7-apps/cbea8c2e111273fff600d40963b80b2e33fcfcc0/docs/media/emulator-redline.png)
+![Original redline screenshot](https://raw.githubusercontent.com/cauliflowermossgrape/idrive7-apps/24afb6465027f4b4cb342251ae7ae306c8643086/docs/media/emulator-redline.png)
 
 [Documentação e instruções originais completas](docs/upstream/README.md) · [Licença original](docs/upstream/LICENSE.original)
 [Manual do projeto original e galeria completa](docs/upstream/PROJECT-README.md)
-[Documentação original mais recente — ainda não necessariamente integrada](docs/upstream/LATEST-ORIGINAL.md)
 
 <!-- M-UPSTREAM-DOCS:END -->
 
