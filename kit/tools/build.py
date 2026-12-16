@@ -608,9 +608,9 @@ def check_catalog_glyphs(font_dir, catalogs):
             raise ValueError(f'{language} catalog needs glyphs missing from the packaged atlases: {glyphs}')
 
 
-def build(app_id, language='en', preview_only=False):
+def build(app_id, language='en', preview_only=False, store_no_sdk=False):
     language = normalize_language(language)
-    if not preview_only and not all(os.path.isfile(os.path.join(SDK, name)) for name in ('index.js', 'package.json')):
+    if not preview_only and not store_no_sdk and not all(os.path.isfile(os.path.join(SDK, name)) for name in ('index.js', 'package.json')):
         raise SystemExit('BMW oap-sdk is missing. Extract it from your own head unit with kit/tools/extract_sdk.js, '
                          'or use --preview-only for an offline preview (no installable package).')
     adir = os.path.join(APPS, app_id)
@@ -786,8 +786,17 @@ def build(app_id, language='en', preview_only=False):
     if preview_only:
         print('%s %s: offline preview in %s (NO SDK, NOT INSTALLABLE)' % (app_id, ver, stage))
         return
-    shutil.copy(os.path.join(SDK, 'index.js'), os.path.join(src, 'node_modules', 'oap-sdk', 'index.js'))
-    shutil.copy(os.path.join(SDK, 'package.json'), os.path.join(src, 'node_modules', 'oap-sdk', 'package.json'))
+    if store_no_sdk:
+        # The MGU Store generates oap-sdk from the vehicle's own donor.
+        shutil.rmtree(os.path.join(src, 'node_modules'))
+        if app_id == 'redline':
+            shutil.copy(os.path.join(ROOT, 'LICENSE'), os.path.join(src, 'LICENSE'))
+            shutil.copy(os.path.join(ROOT, 'apps', 'redline', 'LICENSE-MPL-2.0.txt'), os.path.join(src, 'LICENSE-MPL-2.0.txt'))
+            pkg['license'] = 'MIT'
+            json.dump(pkg, open(os.path.join(src, 'package.json'), 'w', encoding='utf-8', newline='\n'), indent=2)
+    else:
+        shutil.copy(os.path.join(SDK, 'index.js'), os.path.join(src, 'node_modules', 'oap-sdk', 'index.js'))
+        shutil.copy(os.path.join(SDK, 'package.json'), os.path.join(src, 'node_modules', 'oap-sdk', 'package.json'))
 
     # --- rhmiData: package format (inside source/) and installed format ---
     icon = spec['id'] + '_icon.png'
@@ -887,11 +896,12 @@ def main():
     parser.add_argument('--language', type=normalize_language, choices=languages(), default='en',
                         help='UI language; Korean also accepts ko-KR, ko-kr and ko_KR, Spanish es-ES and es_ES')
     parser.add_argument('--preview-only', action='store_true', help='stage an offline preview without BMW SDK or installable archives')
+    parser.add_argument('--store-no-sdk', action='store_true', help='build Store archive without BMW SDK; the Store supplies it from its donor')
     parser.add_argument('apps', nargs='*')
     args = parser.parse_args()
     ids = args.apps or sorted(d for d in os.listdir(APPS) if os.path.exists(os.path.join(APPS, d, 'app.json')))
     for i in ids:
-        build(i, args.language, preview_only=args.preview_only)
+        build(i, args.language, preview_only=args.preview_only, store_no_sdk=args.store_no_sdk)
 
 
 if __name__ == '__main__':
