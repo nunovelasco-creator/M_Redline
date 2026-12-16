@@ -1,0 +1,205 @@
+name: M_Redline - guarded automatic upstream integration
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '51 6 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: m-redline-upstream
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      ready: ${{ steps.plan.outputs.ready }}
+      base: ${{ steps.plan.outputs.base }}
+      source: ${{ steps.plan.outputs.source }}
+      version: ${{ steps.plan.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Integrate only non-overlapping app and test changes
+        id: plan
+        run: |
+          set -euo pipefail
+          git clone --quiet --filter=blob:none https://github.com/cauliflowermossgrape/idrive7-apps.git /tmp/upstream
+          python3 - <<'PY'
+          import json,os,re,subprocess
+          from pathlib import Path
+          s=json.loads(Path('upstream-sync-state.json').read_text())
+          assert s['upstream']=='cauliflowermossgrape/idrive7-apps'
+          def git(*args):
+              return subprocess.check_output(['git','-C','/tmp/upstream',*args],text=True).strip()
+          old=s['commit']; head=git('rev-parse','HEAD')
+          git('merge-base','--is-ancestor',old,head)
+          paths=git('diff','--name-only',old,head).splitlines()
+          relevant=[p for p in paths if p.startswith(('apps/redline/','kit/tools/test_redline'))]
+          extra=[p for p in paths if p not in relevant and (p.startswith(('kit/','third_party/','deploy/')) or p in ('package.json','mgu-repo.json','LICENSE'))]
+          if extra:
+              raise SystemExit('Shared infrastructure/workflow/dependencies require review: '+str(extra))
+          if not relevant:
+              print('No relevant upstream update.')
+              raise SystemExit(0)
+          manifest='apps/redline/app.json'
+          for p in relevant:
+              if p==manifest:
+                  continue
+              prior=subprocess.run(['git','-C','/tmp/upstream','show',old+':'+p],capture_output=True)
+              dest=Path(p)
+              assert not dest.is_symlink() and (not dest.exists() or dest.is_file()), 'Unexpected path '+p
+              if prior.returncode==0:
+                  assert dest.is_file() and dest.read_bytes()==prior.stdout, 'Local customization overlaps upstream: '+p
+              else:
+                  assert not dest.exists(), 'Upstream addition collides with local file: '+p
+          patch=subprocess.check_output(['git','-C','/tmp/upstream','diff','--binary',old,head,'--','apps/redline','kit/tools/test_redline*',':(exclude)'+manifest])
+          if patch.strip():
+              subprocess.run(['git','apply','--index','-'],input=patch,check=True)
+          p=Path(manifest)
+          local=json.loads(p.read_text()); upstream=json.loads(Path('/tmp/upstream',manifest).read_text()); previous=json.loads(git('show',old+':'+manifest))
+          assert local['title']=='M_Redline' and local['id']==upstream['id']=='redline'
+          for key in ('requires','mguHmi','mguAppStartType'):
+              assert upstream.get(key)==previous.get(key), 'Compatibility change: '+key
+          missing=object()
+          for key in set(previous)|set(upstream):
+              if key=='version':
+                  continue
+              b=previous.get(key,missing); u=upstream.get(key,missing); l=local.get(key,missing)
+              if u==b: continue
+              if l!=b and l!=u: raise SystemExit('Manifest conflict: '+key)
+              if u is missing: local.pop(key,None)
+              else: local[key]=u
+          def semver(v):
+              assert re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+',v)
+              return tuple(map(int,v.split('.')))
+          a,b,c=max(semver(local['version']),semver(upstream['version']))
+          version=f'{a}.{b}.{c+1}'; local['version']=version
+          assert local['title']=='M_Redline'
+          p.write_text(json.dumps(local,ensure_ascii=False,indent=2)+'\n')
+          subprocess.run(['git','add',manifest],check=True)
+          Path('/tmp/candidate.patch').write_bytes(subprocess.check_output(['git','diff','--cached','--binary']))
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              for k,v in {'ready':'true','base':os.environ['GITHUB_SHA'],'source':head,'version':version}.items():
+                  print(f'{k}={v}',file=f)
+          PY
+      - name: Build and verify local candidate
+        if: steps.plan.outputs.ready == 'true'
+        run: |
+          node kit/tools/test_m_redline_pacing.js
+          node kit/tools/test_redline_hud.js
+          node kit/tools/test_redline_running.js
+          node kit/tools/test_redline_features.js
+          node kit/tools/test_redline_hud_nav.js
+          node kit/tools/test_redline_nav.js
+          node kit/tools/test_redline_hud_cache.js
+          node --check apps/redline/main.js
+          node --check apps/redline/hud.js
+          python3 kit/tools/build.py --store-no-sdk redline
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          v=json.loads(Path('apps/redline/app.json').read_text())['version']
+          p=Path('m-sync/package_redline.py').read_text().replace('2.1.26',v)
+          Path('/tmp/package_redline.py').write_text(p)
+          PY
+          python3 /tmp/package_redline.py
+          mkdir -p qualified
+          cp /tmp/candidate.patch qualified/
+          cp dist/redline@*.tgz dist/redline.png dist/catalog.json qualified/
+      - uses: actions/upload-artifact@v4
+        if: steps.plan.outputs.ready == 'true'
+        with:
+          name: qualified-redline-patch
+          path: qualified/
+          if-no-files-found: error
+          retention-days: 7
+  promote:
+    needs: qualify
+    if: needs.qualify.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BASE_SHA: ${{ needs.qualify.outputs.base }}
+      SOURCE_SHA: ${{ needs.qualify.outputs.source }}
+      VERSION: ${{ needs.qualify.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: qualified-redline-patch
+          path: candidate
+      - name: Verify candidate and publish immutable Redline package
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$BASE_SHA"
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            echo "Version already exists; refusing overwrite"
+            exit 1
+          fi
+          git apply --index candidate/candidate.patch
+          python3 - <<'PY'
+          import json,os,re,subprocess
+          from pathlib import Path
+          assert re.fullmatch(r'[0-9a-f]{40}',os.environ['SOURCE_SHA'])
+          paths=subprocess.check_output(['git','diff','--cached','--name-only'],text=True).splitlines()
+          assert paths and all(p.startswith(('apps/redline/','kit/tools/test_redline')) for p in paths)
+          assert not any(p.endswith('/icon.png') for p in paths)
+          spec=json.loads(Path('apps/redline/app.json').read_text())
+          assert spec['title']=='M_Redline' and spec['id']=='redline' and spec['version']==os.environ['VERSION']
+          p=Path('upstream-sync-state.json')
+          s=json.loads(p.read_text());s['commit']=os.environ['SOURCE_SHA']
+          p.write_text(json.dumps(s,indent=2)+'\n')
+          PY
+          python3 - <<'PY'
+          import hashlib,json,os,tarfile
+          from pathlib import Path
+          v=os.environ['VERSION']
+          p=Path('candidate')/f'redline@{v}.tgz'
+          icon=Path('candidate/redline.png')
+          c=json.loads(Path('candidate/catalog.json').read_text())
+          assert len(c['components'])==1
+          e=c['components'][0]
+          assert e['id']=='redline' and e['title']=='M_Redline' and e['version']==v
+          sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
+          assert e['artifact']['name']==p.name and e['artifact']['sha256']==sha(p) and e['artifact']['size']==p.stat().st_size
+          assert e['iconSha256']==sha(icon)==sha(Path('apps/redline/icon.png'))
+          prefix=f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/download/v{v}/"
+          assert e['artifact']['url']==prefix+f'redline%40{v}.tgz' and e['icon']==prefix+'redline.png'
+          with tarfile.open(p) as t:
+              assert not any('oap-sdk' in n for n in t.getnames())
+              assert t.extractfile('package/javascript/m-pacing.js').read()==Path('apps/redline/m-pacing.js').read_bytes()
+              manifest=json.load(t.extractfile('package/package.json'))
+              assert manifest['name']=='redline' and manifest['version']==v and manifest['mguAppStartType']=='autostart'
+          PY
+          gh release create "v$VERSION" "candidate/redline@$VERSION.tgz" candidate/redline.png --target "$BASE_SHA" --title "M_Redline $VERSION" --notes "Automated upstream candidate $SOURCE_SHA; original and pacing tests passed. Physical HUD validation pending. Test parked." --latest=false
+          python3 - <<'PY'
+          import json,os,subprocess
+          from pathlib import Path
+          e=json.loads(Path('candidate/catalog.json').read_text())['components'][0]
+          assets=json.loads(subprocess.check_output(['gh','api','repos/'+os.environ['GITHUB_REPOSITORY']+'/releases/tags/v'+os.environ['VERSION']]))['assets']
+          by_name={a['name']:a for a in assets}
+          assert by_name[e['artifact']['name']]['digest']=='sha256:'+e['artifact']['sha256']
+          assert by_name['redline.png']['digest']=='sha256:'+e['iconSha256']
+          PY
+          if gh release view catalog >/dev/null 2>&1; then
+            gh release upload catalog candidate/catalog.json --clobber
+          else
+            gh release create catalog candidate/catalog.json --target "$BASE_SHA" --title "M_Redline catalog" --latest=false
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add upstream-sync-state.json
+          git commit -m "Integrate qualified Redline upstream $SOURCE_SHA"
+          git push origin HEAD:main
