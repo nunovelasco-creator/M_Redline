@@ -32,10 +32,12 @@ url = f'https://github.com/nunovelasco-creator/M_Redline/releases/download/v{v}/
 entry = {'id':'redline','kind':'app','title':'M_Redline','version':v,
     'description':spec['description']+' | Experimental HUD pacing; test parked.',
     'author':'cauliflowermossgrape and contributors; M_Redline adaptations by nunovelasco-creator',
-    'requires':spec['requires'],
+    'requires':{'idrive7-renderd':'2.1.19'},
     'mguHmi':spec['mguHmi'],'uninstallable':True,'texts':spec.get('texts',{}),
     'artifact':{'name':package.name,'size':package.stat().st_size,'sha256':sha(package),'url':url+f'redline%40{v}.tgz'},
     'icon':url+'redline.png','iconSha256':sha(icon)}
+# Preserve the explicitly reviewed Store renderer minimum; the upstream app spec may
+# advertise a lower minimum, but distribution must not relax the accepted contract.
 # The existing M_STORE apps already require this renderer minimum; no renderer
 # is bundled or replaced by this package. The HUD uses the existing cluster-render.
 (dist / 'catalog.json').write_text(json.dumps({'schema':2,'components':[entry]},indent=2,ensure_ascii=False)+'\n')

@@ -1,0 +1,80 @@
+name: Repair Redline 2.1.31 catalog runtime contract
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/repair-v2131-catalog.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify published binary and preserve previously approved runtime minimum
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p repair
+          gh release download catalog --pattern catalog.json --dir repair
+          gh release download v2.1.31 --pattern 'redline@2.1.31.tgz' --pattern redline.png --dir repair
+          python3 - <<'PY'
+          import hashlib,json,tarfile
+          from pathlib import Path
+          p=Path('repair/catalog.json')
+          c=json.loads(p.read_text())
+          assert len(c['components'])==1
+          e=c['components'][0]
+          assert e['id']=='redline' and e['version']=='2.1.31' and e['kind']=='app'
+          a=e['artifact']
+          b=Path('repair/redline@2.1.31.tgz')
+          assert a['sha256']==hashlib.sha256(b.read_bytes()).hexdigest()=='5c9a99ffb26a4f741e2d4f361d8ad3acf6c9fad4a84ab6e39bbad52d12c6176c'
+          assert a['size']==b.stat().st_size
+          assert e['iconSha256']==hashlib.sha256(Path('repair/redline.png').read_bytes()).hexdigest()
+          with tarfile.open(b) as t:
+              m=json.load(t.extractfile('package/package.json'))
+              assert m['version']=='2.1.31' and m['name']=='redline'
+              assert t.extractfile('package/javascript/m-pacing.js').read()==Path('apps/redline/m-pacing.js').read_bytes()
+          assert e['requires']=={'idrive7-renderd':'2.1.15'} or e['requires']=={'idrive7-renderd':'2.1.19'}
+          before=hashlib.sha256(p.read_bytes()).hexdigest()
+          e['requires']={'idrive7-renderd':'2.1.19'}
+          p.write_text(json.dumps(c,ensure_ascii=False,indent=2)+'\n')
+          Path('repair/original.sha256').write_text(before+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-catalog-repair
+          path: |
+            repair/catalog.json
+            repair/original.sha256
+          if-no-files-found: error
+  repair:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-catalog-repair
+          path: repair
+      - name: Publish corrected catalog metadata only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh release download catalog --pattern catalog.json --output current.json
+          test "$(sha256sum current.json | cut -d' ' -f1)" = "$(cat repair/original.sha256)"
+          python3 - <<'PY'
+          import json,copy
+          a=json.load(open('current.json')); b=json.load(open('repair/catalog.json'))
+          expected=copy.deepcopy(a)
+          expected['components'][0]['requires']={'idrive7-renderd':'2.1.19'}
+          assert b==expected and b['components'][0]['version']=='2.1.31'
+          PY
+          gh release upload catalog repair/catalog.json --clobber
+          gh release download catalog --pattern catalog.json --output verified.json
+          cmp repair/catalog.json verified.json
