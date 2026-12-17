@@ -125,14 +125,7 @@ jobs:
           node --check apps/redline/main.js
           node --check apps/redline/hud.js
           python3 kit/tools/build.py --store-no-sdk redline
-          python3 - <<'PY'
-          import json,os
-          from pathlib import Path
-          v=json.loads(Path('apps/redline/app.json').read_text())['version']
-          p=Path('m-sync/package_redline.py').read_text().replace('2.1.26',v)
-          Path('/tmp/package_redline.py').write_text(p)
-          PY
-          python3 /tmp/package_redline.py
+          python3 m-sync/package_redline.py
           mkdir -p qualified
           cp /tmp/candidate.patch qualified/
           cp dist/redline@*.tgz dist/redline.png dist/catalog.json qualified/

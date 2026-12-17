@@ -1,7 +1,7 @@
 name: Candidate upstream qualification
 on:
   push:
-    branches: ['candidate/upstream-2.1.28']
+    branches: ['candidate/upstream-2.1.28', 'candidate/fixed-hud-pacing']
   pull_request:
     paths: ['apps/redline/**', 'upstream-sync-state.json', 'kit/tools/test_redline*', '.github/workflows/candidate-upstream.yml']
 permissions:
@@ -27,13 +27,12 @@ jobs:
           node --check apps/redline/main.js
           node --check apps/redline/hud.js
           python3 kit/tools/build.py --store-no-sdk redline
-          sed 's/2\.1\.26/2.1.28/g' m-sync/package_redline.py > /tmp/package_redline.py
-          python3 /tmp/package_redline.py
+          python3 m-sync/package_redline.py
       - uses: actions/upload-artifact@v4
         with:
-          name: qualified-candidate-2.1.28
+          name: qualified-redline-candidate
           path: |
-            dist/redline@2.1.28.tgz
+            dist/redline@*.tgz
             dist/redline.png
             dist/catalog.json
           if-no-files-found: error
