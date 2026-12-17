@@ -1205,12 +1205,24 @@ function start(ctx, src) {
     let callGiving = false, callBackAt = 0;
     const paused = () => !!target && (target.disabled || target.state === 'parked' || target.state === 'waiting' || target.state === 'unavailable');
     const Perf = require('./m-pacing');
+    const Delta = require('./m-lossless-delta');
     let stats = { accepted: 0, rejected: 0, unchanged: 0 };
+    let modes = {};
+    let diag;
+    const transport = () => settings.get('mHudTransport') === 'classic' ? 'classic' : 'lossless';
+    const bucket = () => {
+        const visibility = ctx.ui && ctx.ui.isVisible ? (ctx.ui.isVisible('MAIN') ? 'foreground' : 'background') : 'unknown';
+        const k = visibility + ':' + transport();
+        return modes[k] || (modes[k] = { ticks: 0, attempted: 0, accepted: 0, bytes: 0, classicBytes: 0, deltaMs: 0, firstAt: monoMs(), lastAt: monoMs() });
+    };
     const startTimer = () => Perf.start(tick, fps, monoMs, (s) => {
         log.info('M_Redline HUD pacing: ' + JSON.stringify(Object.assign({}, s, stats)));
+        log.info('M_Redline HUD A/B (client offers, not display FPS): ' + JSON.stringify(modes));
         stats = { accepted: 0, rejected: 0, unchanged: 0 };
+        modes = {};
     });
     const tick = safe('tick', () => {
+        diag = bucket(); diag.ticks++; diag.lastAt = monoMs();
         // cluster-render not up (lost, or not yet back): nothing is drawn, so nothing is read from the car either
         if (!cr || !cr.ready) { stopReads(); return; }
         // Comfort / Eco Pro on "Hide": the image is dropped (BMW's own HUD shows), the timer keeps
@@ -1297,14 +1309,23 @@ function start(ctx, src) {
         const key = frameKey(f);
         if (!first && key === lastKey) { stats.unchanged++; return; }
         drawHud(cur, f);
-        let accepted;
+        let accepted, bytes = IW * IH * 4, classicBytes = bytes;
         if (first) {
             accepted = cr.pixels(layer, null, asBuffer(cur.d));
         } else {
-            const rs = changedBoxes(cur.d, prev.d, IW);
+            const started = monoMs();
+            const classic = changedBoxes(cur.d, prev.d, IW);
+            const cost = rs => rs.reduce((n,r) => n + Delta.cost(r),0);
+            classicBytes = cost(classic);
+            const candidate = transport() === 'lossless' ? Delta.boxes(cur.d, prev.d, IW, IH) : classic;
+            const rs = cost(candidate) < classicBytes ? candidate : classic;
+            diag.deltaMs += monoMs() - started;
+            bytes = cost(rs);
             if (!rs.length) { lastKey = key; stats.unchanged++; return; }
             accepted = cr.pixels(layer, rs, packRects(cur.d, IW, rs));
         }
+        diag.attempted++; diag.classicBytes += classicBytes;
+        if (accepted) { diag.accepted++; diag.bytes += bytes; }
         // Never advance the diff baseline on a rejected update.
         if (!accepted) { stats.rejected++; first = true; lastKey = ''; return; }
         stats.accepted++;
