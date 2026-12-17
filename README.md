@@ -1,5 +1,15 @@
 # M_Redline
 
+<!-- M-DISTRIBUTION:BEGIN -->
+## Distribuição M_STORE / M_STORE distribution
+
+**Estado verificado em 17-12-2026:** Versão **2.1.30** presente no catálogo central; ID `redline`. O catálogo central é a referência de distribuição, não a versão do código em desenvolvimento.
+
+[Catálogo atual](https://github.com/nunovelasco-creator/M_STORE/blob/main/catalog.json) · [Estado da sincronização](https://github.com/nunovelasco-creator/M_STORE/blob/main/status.json) · [Política de integração e documentação](https://github.com/nunovelasco-creator/M_STORE/blob/main/UPSTREAM_POLICY.md)
+
+O catálogo atual prevalece sobre este registo datado. A inclusão no catálogo não constitui validação física no MGU.
+<!-- M-DISTRIBUTION:END -->
+
 <!-- M-UPSTREAM-DOCS:BEGIN -->
 ## M_Redline — adaptação do projeto original
 
