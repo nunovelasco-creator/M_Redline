@@ -1254,3 +1254,5 @@ function electricalChecks() {
         ok(QuietLog.wrap(q) === q, 'quiet log: wrapping twice is the same');
     });
 }
+
+require('./test_m_redline_pacing');

@@ -1400,7 +1400,7 @@ function start(ctx, src) {
 
     const HUD_KEYS = ['hud', 'hudSize', 'hudX', 'hudY', 'hudNavX', 'hudNavY', 'hudNav'];
     settings.onChange(safe('setting', (key) => {
-        if (key === 'hudFps' && timer) { timer.stop(); timer = startTimer(); log.info('hud: ' + fps() + ' fps maximum'); return; }
+        if (key === 'hudFps' && timer) { timer.stop(); timer = startTimer(); log.info('hud: ' + fps() + ' fps target'); return; }
         // the indicators' look: their layer made again (its size, place and colours) with the next frame
         if (/^hudInd/.test(key) || key === 'hudClockUnit') { dropSignals(); return; }
         // (a setup's own indicators look, in hudComfortSetup / hudHybridSetup: drawSignals sees it change)
