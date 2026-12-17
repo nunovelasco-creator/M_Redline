@@ -1,8 +1,8 @@
-# Documentação original — M_Redline
+# Original documentation — M_Redline
 
-Origem: [cauliflowermossgrape/idrive7-apps](https://github.com/cauliflowermossgrape/idrive7-apps) · [commit 24afb6465027](https://github.com/cauliflowermossgrape/idrive7-apps/commit/24afb6465027f4b4cb342251ae7ae306c8643086)
+Upstream: [cauliflowermossgrape/idrive7-apps](https://github.com/cauliflowermossgrape/idrive7-apps) · [commit 24afb6465027](https://github.com/cauliflowermossgrape/idrive7-apps/commit/24afb6465027f4b4cb342251ae7ae306c8643086)
 
-> Reprodução da documentação original. Nomes, instruções e afirmações de validação referem-se à aplicação do autor original, não à versão M. Para instalar a versão M, utilizar o catálogo M_STORE. Créditos e licenças mantidos.
+> Copy of the original documentation. Names, instructions and validation statements refer to the original application, not the M edition. Install the M edition using M_STORE. Credits and licenses retained.
 
 **English** | [中文 (Chinese translation)](https://github.com/cauliflowermossgrape/idrive7-apps/blob/24afb6465027f4b4cb342251ae7ae306c8643086/README.zh-CN.md) | [繁體中文](https://github.com/cauliflowermossgrape/idrive7-apps/blob/24afb6465027f4b4cb342251ae7ae306c8643086/README.zh-TW.md) | [Русский (Russian translation)](https://github.com/cauliflowermossgrape/idrive7-apps/blob/24afb6465027f4b4cb342251ae7ae306c8643086/README.ru.md) | [한국어 수정본](https://github.com/cauliflowermossgrape/idrive7-apps/blob/24afb6465027f4b4cb342251ae7ae306c8643086/README.ko.md) | [Español](https://github.com/cauliflowermossgrape/idrive7-apps/blob/24afb6465027f4b4cb342251ae7ae306c8643086/README.es.md)
 
