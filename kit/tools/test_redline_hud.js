@@ -62,6 +62,33 @@ LAYOUTS.forEach((style) => ['colour', 'amber', 'ice'].forEach((palette) => [true
         catch (e) { ok(false, style + '/' + palette + '/' + layer + ' threw: ' + e.message); }
     });
 })));
+// Signed hybrid power uses the same full-height digits on both sides of zero.
+['ramp', 'pill'].forEach((style) => {
+    const o = Object.assign({}, optsDefault, { style, gearFont: 'square', gear: false, hvPower: true });
+    const sample = (kw) => {
+        const cv = new Canvas(Draw.IW, Draw.IH), text = [];
+        const drawText = cv.text.bind(cv);
+        cv.text = (...args) => { text.push(String(args[0])); return drawText(...args); };
+        const items = Hud.electricalItems(o, { hvKw: kw });
+        Draw.drawLayer(cv, frame(o, { chip: null, down: 0, readouts: items }), 'fg');
+        return { cv, text };
+    };
+    const base = sample(null).cv;
+    function rows(cv) {
+        const ys = new Set();
+        for (let i = 3; i < cv.d.length; i += 4) {
+            if (cv.d[i] !== base.d[i]) ys.add(Math.floor(i / 4 / Draw.IW));
+        }
+        return ys.size;
+    }
+    [42, 128].forEach((kw) => {
+        const plus = sample(kw), minus = sample(-kw);
+        ok(!plus.text.includes('+' + kw) && !minus.text.includes('-' + kw), style + ': signed values use their native digits');
+        ok(rows(plus.cv) >= 14 && rows(plus.cv) === rows(minus.cv), style + ': equal usable digit height for both signs (' + kw + ' kW)');
+        ok(!Buffer.from(plus.cv.d).equals(Buffer.from(minus.cv.d)), style + ': positive and negative signs remain distinct');
+    });
+    ok(rows(sample(0).cv) >= 14, style + ': zero remains full-height');
+});
 // the Rev bar switch removes the bar (minimal has none to remove; on dial the band is the shift lights too, so it
 // stays while they are on; ramp's lights are their own row since 2.0.21, so its gauge goes)
 // (pill: its panel is most of the picture, so only its ring goes: fewer lit pixels, the panel kept)

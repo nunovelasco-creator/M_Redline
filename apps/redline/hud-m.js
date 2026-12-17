@@ -470,6 +470,11 @@ const sqT = (h) => Math.max(1.9, h * 0.25);
 function sqGlyph(cv, ch, x, y, h, c) {
     const w = sqAdv(ch, h), t = sqT(h), hh = h / 2;
     if (ch === '1') { cv.fillRect(x + w - t, y, t, h, c); cv.fillRect(x + w * 0.15, y, w * 0.85, t, c); return true; }
+    if (ch === '+') {
+        cv.fillRect(x, y + hh - t / 2, w, t, c);
+        cv.fillRect(x + (w - t) / 2, y + h / 4, t, h / 2, c);
+        return true;
+    }
     const on = SQ[ch];
     if (on === undefined) return false;
     const R = {
@@ -505,7 +510,7 @@ const sqWidth = (str, h) => { str = String(str); let w = 0; for (const ch of str
 function sqText(cv, str, x, y, h, c, align) {
     str = String(str);
     let n = 0;
-    while (n < str.length && (str[n] === '.' || str[n] === '1' || SQ[str[n]] !== undefined)) n++;
+    while (n < str.length && (str[n] === '.' || str[n] === '+' || str[n] === '1' || SQ[str[n]] !== undefined)) n++;
     const head = str.slice(0, n), tail = str.slice(n).trim();
     const tailW = tail && cv.textWidth ? cv.textWidth(tail, h * 0.6, { font: 'bold' }) + 2 : 0;
     const wAll = sqWidth(head, h) + tailW;
@@ -635,7 +640,11 @@ function drawRamp(cv, f, layer, h) {
         const it = items[0];
         if (it) {
             const vc = toneCol(it, h.P, RC.text);
-            if (sq) sqText(cv, it.value, gx - 8, ln + 6, 19, vc, 'center');
+            if (sq) {
+                const signed = /^[+-]\d+$/.test(String(it.value));
+                const size = signed ? 19 * Math.min(1, 84 / sqWidth(it.value, 19)) : 19;
+                sqText(cv, it.value, gx - 8, ln + 6, size, vc, 'center');
+            }
             else cv.text(it.value, gx - 8, ln + 25, 22, vc, { align: 'center', font: o.valFont || 'bold' });
             fitLabel(cv, it.label.toLowerCase(), gx + 37, ln + 4, labelOf(o, RC.text).s, RC.text, 262 - gx - 40, { spacing: 0 });
         }
@@ -719,12 +728,15 @@ function mixHex(a, b, k) {
 }
 /** A readout's value as 7-segment digits (with a decimal point) from x, a suffix such as ° or % after it as text. */
 function segValue(cv, str, x, y, c, h) {
-    const m = /^(-?[0-9][0-9.]*)(.*)$/.exec(String(str));
+    const m = /^([+-]?[0-9][0-9.]*)(.*)$/.exec(String(str));
     if (!m) { cv.text(String(str), x, y + PL.vh, 26, c, { font: 'bold' }); return; }
     let px = x;
     for (const ch of m[1]) {
         if (ch === '.') { cv.fillRect(px - 1, y + PL.vh - PL.ct, PL.ct, PL.ct, c); px += PL.ct + PL.cg - 1; continue; }
-        h.seg7(cv, ch, px, y, PL.cw, PL.vh, PL.ct, c, null, false, 'fg');
+        if (ch === '+') {
+            h.seg7(cv, '-', px, y, PL.cw, PL.vh, PL.ct, c, null, false, 'fg');
+            cv.fillRect(px + (PL.cw - PL.ct) / 2, y + PL.vh / 4, PL.ct, PL.vh / 2, c);
+        } else h.seg7(cv, ch, px, y, PL.cw, PL.vh, PL.ct, c, null, false, 'fg');
         px += PL.cw + PL.cg;
     }
     if (m[2]) cv.text(m[2].trim(), px, y + 13, 14, c, { font: 'bold' });
