@@ -48,7 +48,7 @@ The live catalog takes precedence over this dated snapshot. Catalog inclusion do
 
 > Automatically generated from source, releases and catalog. This does not imply physical MGU validation. The descriptive sections below preserve project history.
 
-- **Latest change on main:** [52c2ae6b](https://github.com/nunovelasco-creator/M_Redline/commit/52c2ae6bdb23116cf007998c77a9c23b60655db3) — 2026-12-17
+- **Latest change on main:** [c54f2e26](https://github.com/nunovelasco-creator/M_Redline/commit/c54f2e26a40ff936141a83fcced234952e6659ee) — 2026-12-17
 - **Code and history:** [Commits](https://github.com/nunovelasco-creator/M_Redline/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_Redline/releases) · [Tests / Actions](https://github.com/nunovelasco-creator/M_Redline/actions)
 - **Recorded upstream baseline:** [24afb646](https://github.com/cauliflowermossgrape/idrive7-apps/commit/24afb6465027f4b4cb342251ae7ae306c8643086)
 
@@ -56,7 +56,7 @@ The live catalog takes precedence over this dated snapshot. Catalog inclusion do
 
 | Component | Version | Source |
 |---|---|---|
-| M&#95;Redline | 2.1.31 | [Manifest](https://github.com/nunovelasco-creator/M_Redline/blob/main/apps/redline/app.json) |
+| M&#95;Redline | 2.1.32 | [Manifest](https://github.com/nunovelasco-creator/M_Redline/blob/main/apps/redline/app.json) |
 
 ### Recent releases
 
@@ -70,6 +70,7 @@ The live catalog takes precedence over this dated snapshot. Catalog inclusion do
 
 ### Recent changes
 
+- [c54f2e26](https://github.com/nunovelasco-creator/M_Redline/commit/c54f2e26a40ff936141a83fcced234952e6659ee) · 2026-12-17 — Apply user-approved premium M&#95;Redline launcher icon &#40;2.1.32&#41;
 - [52c2ae6b](https://github.com/nunovelasco-creator/M_Redline/commit/52c2ae6bdb23116cf007998c77a9c23b60655db3) · 2026-12-17 — docs: mirror original application documentation
 - [cdb770e3](https://github.com/nunovelasco-creator/M_Redline/commit/cdb770e3e82325f82f3888496e6e49e82fcbb90b) · 2026-12-17 — Preserve reviewed renderer minimum and repair 2.1.31 catalog metadata without replacing the release binary
 - [00c40512](https://github.com/nunovelasco-creator/M_Redline/commit/00c40512388164d2b3cddeb4540a4ea62d9ff597) · 2026-12-17 — Prepare M&#95;Redline 2.1.31 and verify package against manifest version dynamically
@@ -77,7 +78,6 @@ The live catalog takes precedence over this dated snapshot. Catalog inclusion do
 - [e21ec300](https://github.com/nunovelasco-creator/M_Redline/commit/e21ec30054b0abc3db753a656352e3bdaf554833) · 2026-12-17 — docs: mirror original application documentation
 - [9b095638](https://github.com/nunovelasco-creator/M_Redline/commit/9b09563866f61c279faa529a5d7cd479005e3af7) · 2026-12-17 — docs: keep generated English strings safe in Python templates
 - [313a9875](https://github.com/nunovelasco-creator/M_Redline/commit/313a9875b36a00c66e607d6d71273a4c940d302e) · 2026-12-17 — docs: use English-only README content and templates
-- [af5062ad](https://github.com/nunovelasco-creator/M_Redline/commit/af5062ad1b2c1a403713768afee2b1ffd5fc824e) · 2026-12-17 — docs: use English-only README content and templates
 
 <!-- M-DOCS:END -->
 
