@@ -49,6 +49,7 @@
 
 ### Publicações recentes / Recent releases
 
+- [v2.1.30](https://github.com/nunovelasco-creator/M_Redline/releases/tag/v2.1.30) — 2026-12-17
 - [v2.1.29](https://github.com/nunovelasco-creator/M_Redline/releases/tag/v2.1.29) — 2026-12-17
 - [v2.1.28](https://github.com/nunovelasco-creator/M_Redline/releases/tag/v2.1.28) — 2026-12-16
 - [v2.1.27](https://github.com/nunovelasco-creator/M_Redline/releases/tag/v2.1.27) — 2026-12-16
