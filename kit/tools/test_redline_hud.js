@@ -391,7 +391,7 @@ for (let t = 0; t < Hud.DEMO_MS * 3; t += 37) {
     ok(w && !w.left && !w.right, 'and dark for the blink\'s other half, the strip still there');
     ok(HS.viewOf(ind.value(), t + HS.BLINK_MS).left, 'and lit again');
     const L = h['de.bmw.body.Light'];
-    ok(!Object.hasOwn(spec.signals['de.bmw.body.Light'], 'Indicators') && !Object.hasOwn(L, 'Indicators'), 'no undeployable lamp-beat field in manifest or subscriptions');
+    ok(!Object.prototype.hasOwnProperty.call(spec.signals['de.bmw.body.Light'], 'Indicators') && !Object.prototype.hasOwnProperty.call(L, 'Indicators'), 'no undeployable lamp-beat field in manifest or subscriptions');
     t += 200; L.StatusFunctionsIndicators({ activeFunctionIndicateDirection: 8 });
     ok(ind.value().turnAt === t && HS.viewOf(ind.value(), t).right, 'changing direction starts a new blink');
     t += 100; L.StatusFunctionsIndicators({ activeFunctionIndicateDirection: 8 });
