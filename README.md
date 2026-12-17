@@ -37,7 +37,7 @@
 
 > Secção gerada automaticamente a partir do código, releases e catálogo. Não implica validação física no MGU. As secções descritivas abaixo mantêm o histórico do projeto.
 
-- **Última alteração na main:** [f40840a1](https://github.com/nunovelasco-creator/M_Redline/commit/f40840a1f21ab375c4ee651e34ba2896f1f4ba76) — 2026-12-16
+- **Última alteração na main:** [f0459ef2](https://github.com/nunovelasco-creator/M_Redline/commit/f0459ef2385fa107326430c67c92a16fc1a51d26) — 2026-12-16
 - **Código e histórico:** [Commits](https://github.com/nunovelasco-creator/M_Redline/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_Redline/releases) · [Testes / Actions](https://github.com/nunovelasco-creator/M_Redline/actions)
 - **Base upstream registada:** [24afb646](https://github.com/cauliflowermossgrape/idrive7-apps/commit/24afb6465027f4b4cb342251ae7ae306c8643086)
 
@@ -49,12 +49,14 @@
 
 ### Publicações recentes / Recent releases
 
+- [v2.1.28](https://github.com/nunovelasco-creator/M_Redline/releases/tag/v2.1.28) — 2026-12-16
 - [v2.1.27](https://github.com/nunovelasco-creator/M_Redline/releases/tag/v2.1.27) — 2026-12-16
 - [Catálogo de instalação](https://github.com/nunovelasco-creator/M_Redline/releases/tag/catalog)
 - [Consultar versões efetivamente disponíveis na M_STORE](https://github.com/nunovelasco-creator/M_STORE#estado-atual--current-status)
 
 ### Histórico recente / Recent changes
 
+- [f0459ef2](https://github.com/nunovelasco-creator/M_Redline/commit/f0459ef2385fa107326430c67c92a16fc1a51d26) · 2026-12-16 — docs: mirror original application documentation
 - [f40840a1](https://github.com/nunovelasco-creator/M_Redline/commit/f40840a1f21ab375c4ee651e34ba2896f1f4ba76) · 2026-12-16 — Integrate qualified M&#95;Redline 2.1.28 upstream HUD
 - [572b6520](https://github.com/nunovelasco-creator/M_Redline/commit/572b652088a39da88ac4c2613f06b00680bbd6b1) · 2026-12-16 — Release M&#95;Redline 2.1.27 with clearer launcher focus
 - [df2ae2b4](https://github.com/nunovelasco-creator/M_Redline/commit/df2ae2b4c5828e961ecfaa3375e22f9ce3a31398) · 2026-12-16 — Serialize README and upstream documentation jobs to prevent concurrent writes
@@ -62,7 +64,6 @@
 - [7a8acc5b](https://github.com/nunovelasco-creator/M_Redline/commit/7a8acc5bbdffde5a57442386a9e4524b428ffe6d) · 2026-12-16 — Mirror original README, instructions, media and attribution while retaining M modifications
 - [99391ff0](https://github.com/nunovelasco-creator/M_Redline/commit/99391ff03153d680b31135cd5867f5eb114bd1c8) · 2026-12-16 — Automate README status and project homepage after changes and releases
 - [98aeadd8](https://github.com/nunovelasco-creator/M_Redline/commit/98aeadd8599d8390b94a6effae380cd341059900) · 2026-12-16 — Check upstream every 12 hours
-- [e5d51642](https://github.com/nunovelasco-creator/M_Redline/commit/e5d51642f64010a2b685cee8e186efd76f10c9a3) · 2026-12-16 — Enable immediate validation on workflow updates
 
 <!-- M-DOCS:END -->
 
