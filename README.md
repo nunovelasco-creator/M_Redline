@@ -37,7 +37,7 @@
 
 > Secção gerada automaticamente a partir do código, releases e catálogo. Não implica validação física no MGU. As secções descritivas abaixo mantêm o histórico do projeto.
 
-- **Última alteração na main:** [065c5c55](https://github.com/nunovelasco-creator/M_Redline/commit/065c5c55be59a8b71d3822fd1365460314cbd24b) — 2026-12-17
+- **Última alteração na main:** [f018cbbb](https://github.com/nunovelasco-creator/M_Redline/commit/f018cbbb08826516fdca2a8559da9c03d6132b9a) — 2026-12-17
 - **Código e histórico:** [Commits](https://github.com/nunovelasco-creator/M_Redline/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_Redline/releases) · [Testes / Actions](https://github.com/nunovelasco-creator/M_Redline/actions)
 - **Base upstream registada:** [24afb646](https://github.com/cauliflowermossgrape/idrive7-apps/commit/24afb6465027f4b4cb342251ae7ae306c8643086)
 
@@ -58,6 +58,7 @@
 
 ### Histórico recente / Recent changes
 
+- [f018cbbb](https://github.com/nunovelasco-creator/M_Redline/commit/f018cbbb08826516fdca2a8559da9c03d6132b9a) · 2026-12-17 — Fix Node 8 compatibility in HUD test without changing 2.1.30 runtime
 - [065c5c55](https://github.com/nunovelasco-creator/M_Redline/commit/065c5c55be59a8b71d3822fd1365460314cbd24b) · 2026-12-17 — Render positive hybrid power at full size in Ramp G80 and Pill
 - [c7a65ead](https://github.com/nunovelasco-creator/M_Redline/commit/c7a65ead2712a2ba779f37fab0b916badeeabf8a) · 2026-12-17 — Fix Redline installation on ID7 without Light.Indicators
 - [f0459ef2](https://github.com/nunovelasco-creator/M_Redline/commit/f0459ef2385fa107326430c67c92a16fc1a51d26) · 2026-12-16 — docs: mirror original application documentation
@@ -65,7 +66,6 @@
 - [572b6520](https://github.com/nunovelasco-creator/M_Redline/commit/572b652088a39da88ac4c2613f06b00680bbd6b1) · 2026-12-16 — Release M&#95;Redline 2.1.27 with clearer launcher focus
 - [df2ae2b4](https://github.com/nunovelasco-creator/M_Redline/commit/df2ae2b4c5828e961ecfaa3375e22f9ce3a31398) · 2026-12-16 — Serialize README and upstream documentation jobs to prevent concurrent writes
 - [2743adda](https://github.com/nunovelasco-creator/M_Redline/commit/2743addac36918423d1e81e300715029278da836) · 2026-12-16 — docs: mirror original application documentation
-- [7a8acc5b](https://github.com/nunovelasco-creator/M_Redline/commit/7a8acc5bbdffde5a57442386a9e4524b428ffe6d) · 2026-12-16 — Mirror original README, instructions, media and attribution while retaining M modifications
 
 <!-- M-DOCS:END -->
 
