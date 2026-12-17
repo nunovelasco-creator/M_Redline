@@ -47,7 +47,7 @@ The live catalog takes precedence over this dated snapshot. Catalog inclusion do
 
 > Automatically generated from source, releases and catalog. This does not imply physical MGU validation. The descriptive sections below preserve project history.
 
-- **Latest change on main:** [313a9875](https://github.com/nunovelasco-creator/M_Redline/commit/313a9875b36a00c66e607d6d71273a4c940d302e) — 2026-12-17
+- **Latest change on main:** [9b095638](https://github.com/nunovelasco-creator/M_Redline/commit/9b09563866f61c279faa529a5d7cd479005e3af7) — 2026-12-17
 - **Code and history:** [Commits](https://github.com/nunovelasco-creator/M_Redline/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_Redline/releases) · [Tests / Actions](https://github.com/nunovelasco-creator/M_Redline/actions)
 - **Recorded upstream baseline:** [24afb646](https://github.com/cauliflowermossgrape/idrive7-apps/commit/24afb6465027f4b4cb342251ae7ae306c8643086)
 
@@ -68,6 +68,7 @@ The live catalog takes precedence over this dated snapshot. Catalog inclusion do
 
 ### Recent changes
 
+- [9b095638](https://github.com/nunovelasco-creator/M_Redline/commit/9b09563866f61c279faa529a5d7cd479005e3af7) · 2026-12-17 — docs: keep generated English strings safe in Python templates
 - [313a9875](https://github.com/nunovelasco-creator/M_Redline/commit/313a9875b36a00c66e607d6d71273a4c940d302e) · 2026-12-17 — docs: use English-only README content and templates
 - [af5062ad](https://github.com/nunovelasco-creator/M_Redline/commit/af5062ad1b2c1a403713768afee2b1ffd5fc824e) · 2026-12-17 — docs: use English-only README content and templates
 - [c68ea19f](https://github.com/nunovelasco-creator/M_Redline/commit/c68ea19f5791d836adff8c727cb7a80a6ae9693d) · 2026-12-17 — docs: use English-only README content and templates
@@ -75,7 +76,6 @@ The live catalog takes precedence over this dated snapshot. Catalog inclusion do
 - [f018cbbb](https://github.com/nunovelasco-creator/M_Redline/commit/f018cbbb08826516fdca2a8559da9c03d6132b9a) · 2026-12-17 — Fix Node 8 compatibility in HUD test without changing 2.1.30 runtime
 - [065c5c55](https://github.com/nunovelasco-creator/M_Redline/commit/065c5c55be59a8b71d3822fd1365460314cbd24b) · 2026-12-17 — Render positive hybrid power at full size in Ramp G80 and Pill
 - [c7a65ead](https://github.com/nunovelasco-creator/M_Redline/commit/c7a65ead2712a2ba779f37fab0b916badeeabf8a) · 2026-12-17 — Fix Redline installation on ID7 without Light.Indicators
-- [f0459ef2](https://github.com/nunovelasco-creator/M_Redline/commit/f0459ef2385fa107326430c67c92a16fc1a51d26) · 2026-12-16 — docs: mirror original application documentation
 
 <!-- M-DOCS:END -->
 
