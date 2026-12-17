@@ -1,6 +1,6 @@
 # Original documentation — M_Redline
 
-Upstream: [cauliflowermossgrape/idrive7-apps](https://github.com/cauliflowermossgrape/idrive7-apps) · [commit 736a1412c3bd](https://github.com/cauliflowermossgrape/idrive7-apps/commit/736a1412c3bd437f77863c2797dad30b8434b00d)
+Upstream: [cauliflowermossgrape/idrive7-apps](https://github.com/cauliflowermossgrape/idrive7-apps) · [commit 9a04014fa14f](https://github.com/cauliflowermossgrape/idrive7-apps/commit/9a04014fa14f5d160dc7649cf026c658d76ae140)
 
 > Copy of the original documentation. Names, instructions and validation statements refer to the original application, not the M edition. Install the M edition using M_STORE. Credits and licenses retained.
 
