@@ -1,0 +1,34 @@
+name: M_Redline HUD lossless candidate
+on:
+  push:
+    branches: ['candidate/hud-lossless-ab']
+permissions:
+  contents: read
+jobs:
+  test-and-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '8.16.2'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --check apps/redline/hud.js
+      - run: node kit/tools/test_redline_lossless_delta.js
+      - run: node kit/tools/test_redline_hud.js
+      - run: node kit/tools/test_redline_running.js
+      - run: node kit/tools/test_redline_hud_nav.js
+      - run: node kit/tools/test_redline_hud_cache.js
+      - run: python3 kit/tools/build.py --store-no-sdk redline
+      - run: |
+          tar -tzf dist/redline@2.1.33.tgz | grep 'm-lossless-delta.js'
+          sha256sum dist/redline@2.1.33.tgz > dist/redline@2.1.33.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: redline-2.1.33-lossless-candidate
+          path: |
+            dist/redline@2.1.33.tgz
+            dist/redline@2.1.33.sha256
+          if-no-files-found: error
