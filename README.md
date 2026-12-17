@@ -1,27 +1,27 @@
 # M_Redline
 
 <!-- M-DISTRIBUTION:BEGIN -->
-## Distribuição M_STORE / M_STORE distribution
+## M_STORE distribution
 
-**Estado verificado em 17-12-2026:** Versão **2.1.30** presente no catálogo central; ID `redline`. O catálogo central é a referência de distribuição, não a versão do código em desenvolvimento.
+**Status checked on 2026-12-17:** Version **2.1.30** is present in the central catalog (ID `redline`). The catalog is the distribution reference; source development may differ.
 
-[Catálogo atual](https://github.com/nunovelasco-creator/M_STORE/blob/main/catalog.json) · [Estado da sincronização](https://github.com/nunovelasco-creator/M_STORE/blob/main/status.json) · [Política de integração e documentação](https://github.com/nunovelasco-creator/M_STORE/blob/main/UPSTREAM_POLICY.md)
+[Current catalog](https://github.com/nunovelasco-creator/M_STORE/blob/main/catalog.json) · [Sync status](https://github.com/nunovelasco-creator/M_STORE/blob/main/status.json) · [Integration policy](https://github.com/nunovelasco-creator/M_STORE/blob/main/UPSTREAM_POLICY.md)
 
-O catálogo atual prevalece sobre este registo datado. A inclusão no catálogo não constitui validação física no MGU.
+The live catalog takes precedence over this dated snapshot. Catalog inclusion does not establish physical MGU validation.
 <!-- M-DISTRIBUTION:END -->
 
 <!-- M-UPSTREAM-DOCS:BEGIN -->
-## M_Redline — adaptação do projeto original
+## M_Redline — adaptation of the original project
 
-**Origem:** [cauliflowermossgrape/idrive7-apps](https://github.com/cauliflowermossgrape/idrive7-apps) · [base aceite 24afb6465027](https://github.com/cauliflowermossgrape/idrive7-apps/commit/24afb6465027f4b4cb342251ae7ae306c8643086)
+**Upstream:** [cauliflowermossgrape/idrive7-apps](https://github.com/cauliflowermossgrape/idrive7-apps) · [accepted baseline 24afb6465027](https://github.com/cauliflowermossgrape/idrive7-apps/commit/24afb6465027f4b4cb342251ae7ae306c8643086)
 
-**Alterações específicas da nossa aplicação:** Nome e ícone M_Redline, gestão adaptativa de FPS do HUD e funcionamento em segundo plano. A prioridade de avisos BMW e o comportamento de segurança são preservados.
+**M-specific changes:** M_Redline name and icon, adaptive HUD frame-rate management and background operation. BMW warning priority and safety behavior are preserved.
 
-**Instalação da versão M:** [M_STORE](https://github.com/nunovelasco-creator/M_STORE#estado-atual--current-status). Não instalar simultaneamente a versão original com o mesmo ID.
+**Installing the M edition:** [M_STORE](https://github.com/nunovelasco-creator/M_STORE#current-status). Do not install the original edition with the same ID at the same time.
 
-### Descrição e imagens do autor original
+### Original author's description and screenshots
 
-> As imagens e instruções originais documentam o upstream; não são garantia de que o layout M ou a validação física sejam idênticos.
+> Original screenshots and instructions describe the upstream project; they do not establish identical M layouts or physical validation.
 
 - **Redline** — <b>On the centre screen</b><ul><li>Live Cockpit tach: rev bar, rpm, gear, speed and 12 shift lights.</li><li>Shift point: the lights, gear and a SHIFT prompt turn red (optional strobe and screen flash).</li><li>Grades every hand upshift aimed at the shift point (EARLY / SPOT ON / LATE / LIMITER), with a shift log and accuracy stats.</li><li>Cold-engine guard: a lower shift point until the oil is warm; optionally a yellow shift band on the rev bar when warm.</li><li>Oil, coolant and intake air temperatures.</li><li>Diesel and petrol defaults, read from the car; any of them can be set by hand.</li></ul><b>On the windscreen HUD</b>, by <a href="https://github.com/biscotit">@biscotit</a> (experimental, needs <a href="https://github.com/robertnisipeanu/idrive-apps">cluster-render</a>)<ul><li>Shift lights timed to your reaction, the gear with D / S / M, downshift arrows (every gear you can drop, or the best one), shift grades and up to four readouts.</li><li>KNOCK when the engine pulls timing, and your launch time (0-100 km/h or 0-60 mph) against your best.</li><li>Nine layouts, including three after BMW M's own HUDs (F80 M3/M4, G80 M3/M4, E60 M5).</li><li>Colour schemes, shift-light styles and gear font, set up on the <i>HUD looks</i> page with a live preview.</li><li>One HUD for every mode, or a Sport HUD and a Comfort / Eco Pro HUD of its own (or none in Comfort).</li><li>While the phone rings, the tach gives way to BMW's call card and comes back 2 s after.</li></ul><b>It learns your car</b> (shown, frozen or reset on the <i>Learned</i> page)<ul><li>The real rev limit, from the limiter.</li><li>A shift point per gear, from the torque curve and gear ratios.</li><li>Your reaction time, so the lights flash early enough.</li><li>Shifts the gearbox makes in D / S aren't graded or learned from.</li></ul>Details in <a href="apps/redline/README.md">apps/redline/README.md</a>.
 
@@ -37,36 +37,36 @@ O catálogo atual prevalece sobre este registo datado. A inclusão no catálogo 
 
 ![Original redline screenshot](https://raw.githubusercontent.com/cauliflowermossgrape/idrive7-apps/24afb6465027f4b4cb342251ae7ae306c8643086/docs/media/emulator-redline.png)
 
-[Documentação e instruções originais completas](docs/upstream/README.md) · [Licença original](docs/upstream/LICENSE.original)
-[Manual do projeto original e galeria completa](docs/upstream/PROJECT-README.md)
+[Full original documentation and instructions](docs/upstream/README.md) · [Original license](docs/upstream/LICENSE.original)
+[Original project manual and full gallery](docs/upstream/PROJECT-README.md)
 
 <!-- M-UPSTREAM-DOCS:END -->
 
 <!-- M-DOCS:BEGIN -->
-## Estado atual / Current status
+## Current status
 
-> Secção gerada automaticamente a partir do código, releases e catálogo. Não implica validação física no MGU. As secções descritivas abaixo mantêm o histórico do projeto.
+> Automatically generated from source, releases and catalog. This does not imply physical MGU validation. The descriptive sections below preserve project history.
 
-- **Última alteração na main:** [32e51d34](https://github.com/nunovelasco-creator/M_Redline/commit/32e51d34dbeb075293b9398fd941cc33cb42226b) — 2026-12-17
-- **Código e histórico:** [Commits](https://github.com/nunovelasco-creator/M_Redline/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_Redline/releases) · [Testes / Actions](https://github.com/nunovelasco-creator/M_Redline/actions)
-- **Base upstream registada:** [24afb646](https://github.com/cauliflowermossgrape/idrive7-apps/commit/24afb6465027f4b4cb342251ae7ae306c8643086)
+- **Latest change on main:** [32e51d34](https://github.com/nunovelasco-creator/M_Redline/commit/32e51d34dbeb075293b9398fd941cc33cb42226b) — 2026-12-17
+- **Code and history:** [Commits](https://github.com/nunovelasco-creator/M_Redline/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_Redline/releases) · [Tests / Actions](https://github.com/nunovelasco-creator/M_Redline/actions)
+- **Recorded upstream baseline:** [24afb646](https://github.com/cauliflowermossgrape/idrive7-apps/commit/24afb6465027f4b4cb342251ae7ae306c8643086)
 
-### Versões no código / Source versions
+### Source versions
 
-| Componente | Versão | Fonte |
+| Component | Version | Source |
 |---|---|---|
-| M&#95;Redline | 2.1.30 | [Manifesto](https://github.com/nunovelasco-creator/M_Redline/blob/main/apps/redline/app.json) |
+| M&#95;Redline | 2.1.30 | [Manifest](https://github.com/nunovelasco-creator/M_Redline/blob/main/apps/redline/app.json) |
 
-### Publicações recentes / Recent releases
+### Recent releases
 
 - [v2.1.30](https://github.com/nunovelasco-creator/M_Redline/releases/tag/v2.1.30) — 2026-12-17
 - [v2.1.29](https://github.com/nunovelasco-creator/M_Redline/releases/tag/v2.1.29) — 2026-12-17
 - [v2.1.28](https://github.com/nunovelasco-creator/M_Redline/releases/tag/v2.1.28) — 2026-12-16
 - [v2.1.27](https://github.com/nunovelasco-creator/M_Redline/releases/tag/v2.1.27) — 2026-12-16
-- [Catálogo de instalação](https://github.com/nunovelasco-creator/M_Redline/releases/tag/catalog)
-- [Consultar versões efetivamente disponíveis na M_STORE](https://github.com/nunovelasco-creator/M_STORE#estado-atual--current-status)
+- [Installation catalog](https://github.com/nunovelasco-creator/M_Redline/releases/tag/catalog)
+- [See versions actually available in M_STORE](https://github.com/nunovelasco-creator/M_STORE#current-status)
 
-### Histórico recente / Recent changes
+### Recent changes
 
 - [32e51d34](https://github.com/nunovelasco-creator/M_Redline/commit/32e51d34dbeb075293b9398fd941cc33cb42226b) · 2026-12-17 — docs: record verified M&#95;STORE distribution status
 - [f018cbbb](https://github.com/nunovelasco-creator/M_Redline/commit/f018cbbb08826516fdca2a8559da9c03d6132b9a) · 2026-12-17 — Fix Node 8 compatibility in HUD test without changing 2.1.30 runtime
