@@ -59,7 +59,7 @@ The live catalog takes precedence over this dated snapshot.
 
 > Automatically generated from source, releases and catalog. This does not imply physical MGU validation. The descriptive sections below preserve project history.
 
-- **Latest change on main:** [a2485339](https://github.com/nunovelasco-creator/M_Redline/commit/a24853395c1825ae42aba92d96de0740b39f65ff) — 2026-12-18
+- **Latest change on main:** [3166789b](https://github.com/nunovelasco-creator/M_Redline/commit/3166789bae4d31068b20fdfbe8f2005d50ceef5c) — 2026-12-18
 - **Code and history:** [Commits](https://github.com/nunovelasco-creator/M_Redline/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_Redline/releases) · [Tests / Actions](https://github.com/nunovelasco-creator/M_Redline/actions)
 - **Recorded upstream baseline:** [24afb646](https://github.com/cauliflowermossgrape/idrive7-apps/commit/24afb6465027f4b4cb342251ae7ae306c8643086)
 
@@ -81,6 +81,7 @@ The live catalog takes precedence over this dated snapshot.
 
 ### Recent changes
 
+- [3166789b](https://github.com/nunovelasco-creator/M_Redline/commit/3166789bae4d31068b20fdfbe8f2005d50ceef5c) · 2026-12-18 — docs: refresh project status and show approved app artwork
 - [a2485339](https://github.com/nunovelasco-creator/M_Redline/commit/a24853395c1825ae42aba92d96de0740b39f65ff) · 2026-12-18 — docs: mirror original application documentation
 - [b05fe0cf](https://github.com/nunovelasco-creator/M_Redline/commit/b05fe0cfb153c9bcb8a7ae03fe3a34ab3d47f595) · 2026-12-18 — docs: mirror original application documentation
 - [9172ae13](https://github.com/nunovelasco-creator/M_Redline/commit/9172ae137e9996dbba16a379d568d37a016f0d87) · 2026-12-17 — Integrate approved M&#95;STORE HD 352px launcher icon
@@ -88,7 +89,6 @@ The live catalog takes precedence over this dated snapshot.
 - [52c2ae6b](https://github.com/nunovelasco-creator/M_Redline/commit/52c2ae6bdb23116cf007998c77a9c23b60655db3) · 2026-12-17 — docs: mirror original application documentation
 - [cdb770e3](https://github.com/nunovelasco-creator/M_Redline/commit/cdb770e3e82325f82f3888496e6e49e82fcbb90b) · 2026-12-17 — Preserve reviewed renderer minimum and repair 2.1.31 catalog metadata without replacing the release binary
 - [00c40512](https://github.com/nunovelasco-creator/M_Redline/commit/00c40512388164d2b3cddeb4540a4ea62d9ff597) · 2026-12-17 — Prepare M&#95;Redline 2.1.31 and verify package against manifest version dynamically
-- [49241625](https://github.com/nunovelasco-creator/M_Redline/commit/49241625982a80496e091b1bc3b749c2c5db6627) · 2026-12-17 — Keep the HUD frame target fixed across foreground and background
 
 <!-- M-DOCS:END -->
 
