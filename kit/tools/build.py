@@ -657,9 +657,9 @@ def build(app_id, language='en', preview_only=False, store_no_sdk=False):
         'engines': {'node': '>=8.7.0'},
         'oapAppSettings': {
             'maxDiskUsage': spec.get('maxDiskUsage', 20971520), 'cpuLimit': spec.get('cpuLimit', 60),
-            'memoryThresholdKB': spec.get('memoryKB', 196608), 'priority': 'PRIO_LOW',
+            'memoryThresholdKB': spec.get('memoryKB', 196608), 'priority': spec.get('oapPriority', 'PRIO_LOW'),
             'visibility': 'FOREGROUND', 'latencyClass': 'FOREGROUND', 'loggingId': spec['loggingId'],
-            'userLoginRequired': False, 'backgroundPriority': 200, 'someipManifest': 'manifest.json',
+            'userLoginRequired': False, 'backgroundPriority': spec.get('oapBackgroundPriority', 200), 'someipManifest': 'manifest.json',
         },
     }
     # app.json "autostart": the platform starts the app by itself (the Store's deploy tool lists it so); its
