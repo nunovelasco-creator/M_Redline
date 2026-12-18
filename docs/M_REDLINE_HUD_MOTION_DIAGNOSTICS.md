@@ -30,3 +30,5 @@ M_Rline Diag retains the technical application ID redline and the previous lossl
 Built from M_Rline Diag 2.1.37. The existing independent deadline timer still drops missed frames and reads current state; selected FPS, resources, resolution, layouts and display guards are unchanged. Cache drawing options until settings or profile change, and derive both lossless and classic rectangle choices from a single scan in lossless mode; the transmitted pixels and fallback are unchanged.
 
 `sourceSamples` counts dispatched live car samples in the observed state, not just changed RPM and not upstream bus packets. `maxAgeMs` is the maximum time since the last live sample at observation. `phases` reports [mean ms, max ms, count] for tach drawing, diff selection, and packing/client handoff. It does not measure renderer-to-glass latency.
+
+Install only on a parked vehicle first. In a controlled motion comparison, retain the previous HUD settings and collect both foreground and background windows after parking.
