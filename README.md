@@ -1,13 +1,24 @@
 # M_Redline
 
+<!-- M-PROJECT-UPDATE:BEGIN -->
+<img src="apps/redline/icon.png" alt="M_Redline launcher icon" width="144" />
+
+## Latest project update — 2026-12-18
+
+The central diagnostic edition is M_Rline Diag 2.1.38. The HUD experiment preserves Classic and Lossless modes and uses a bounded drawing-options cache with exact Lossless delta reuse. Foreground/background HUD performance remains under physical investigation; the previous releases are retained. The source branch and the central diagnostic package are separate.
+
+[Approved HD icon master](https://github.com/nunovelasco-creator/M_STORE/blob/main/branding/hd-352/M_Redline.png) · [Source history](https://github.com/nunovelasco-creator/M_Redline/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_Redline/releases)
+<!-- M-PROJECT-UPDATE:END -->
+
+
 <!-- M-DISTRIBUTION:BEGIN -->
 ## M_STORE distribution
 
-**Status checked on 2026-12-17:** Version **2.1.30** is present in the central catalog (ID `redline`). The catalog is the distribution reference; source development may differ.
+**Status checked on 2026-12-18:** **M_Rline Diag 2.1.38** is present in the central catalog (installation ID `redline`). Experimental diagnostics. The central package version may differ from the source release; catalog inclusion does not itself establish physical validation.
 
 [Current catalog](https://github.com/nunovelasco-creator/M_STORE/blob/main/catalog.json) · [Sync status](https://github.com/nunovelasco-creator/M_STORE/blob/main/status.json) · [Integration policy](https://github.com/nunovelasco-creator/M_STORE/blob/main/UPSTREAM_POLICY.md)
 
-The live catalog takes precedence over this dated snapshot. Catalog inclusion does not establish physical MGU validation.
+The live catalog takes precedence over this dated snapshot.
 <!-- M-DISTRIBUTION:END -->
 
 <!-- M-UPSTREAM-DOCS:BEGIN -->
