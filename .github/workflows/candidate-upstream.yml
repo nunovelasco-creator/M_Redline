@@ -1,7 +1,7 @@
 name: Candidate upstream qualification
 on:
   push:
-    branches: ['candidate/upstream-2.1.28', 'candidate/fixed-hud-pacing']
+    branches: ['candidate/upstream-2.1.28', 'candidate/fixed-hud-pacing', 'candidate/hud-motion-diagnostics']
   pull_request:
     paths: ['apps/redline/**', 'upstream-sync-state.json', 'kit/tools/test_redline*', '.github/workflows/candidate-upstream.yml']
 permissions:
@@ -23,11 +23,14 @@ jobs:
       - name: Regression tests and SDK-free package
         run: |
           set -euo pipefail
-          for t in m_redline_pacing redline_hud redline_running redline_features redline_hud_nav redline_nav redline_hud_cache; do node "kit/tools/test_$t.js"; done
+          for t in m_redline_pacing m_redline_diagnostics redline_hud redline_running redline_features redline_hud_nav redline_nav redline_hud_cache; do node "kit/tools/test_$t.js"; done
           node --check apps/redline/main.js
           node --check apps/redline/hud.js
           python3 kit/tools/build.py --store-no-sdk redline
           python3 m-sync/package_redline.py
+          if [ "$GITHUB_REF_NAME" = 'candidate/hud-motion-diagnostics' ]; then
+            tar -xOzf dist/redline@2.1.33.tgz package/javascript/m-hud-diagnostics.js | cmp - apps/redline/m-hud-diagnostics.js
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: qualified-redline-candidate

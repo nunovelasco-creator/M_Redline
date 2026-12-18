@@ -149,6 +149,7 @@ async function runRedline(ctx) {
     {
         // redline.log kept small: the same kind of line at most every 10 minutes (quietlog.js); every part
         // below logs through this
+        const diagnosticLog = ctx.log;
         ctx.log = QuietLog.wrap(ctx.log);
         const { ui, settings, log } = ctx;
         migrateSettings(settings, log);
@@ -1327,6 +1328,8 @@ async function runRedline(ctx) {
         } catch (e) { log.warn('nav: directions not started: ' + e); }
         // head-up display through cluster-render (setting "hud"); the centre screen is unchanged
         hud = Hud.start(ctx, {
+            // Candidate telemetry uses the bounded, rotating original logger, not QuietLog's 10-minute filter.
+            diagnosticLog: diagnosticLog,
             // the next turn and lanes while a route runs (null: none here)
             nav: nav,
             data: () => car.data(), shiftPoint, redline, maxRpm, gearbox, knock, fuel, electrical, tyres, downshift,
