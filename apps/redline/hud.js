@@ -1215,12 +1215,31 @@ function start(ctx, src) {
         const k = visibility + ':' + transport();
         return modes[k] || (modes[k] = { ticks: 0, attempted: 0, accepted: 0, bytes: 0, classicBytes: 0, deltaMs: 0, firstAt: monoMs(), lastAt: monoMs() });
     };
-    const startTimer = () => Perf.start(tick, fps, monoMs, (s) => {
+    // Candidate: measure the callback and client handoff, never force a foreground state or override a HUD guard.
+    const diagnostic = src.diagnosticLog && require('./m-hud-diagnostics').create(row => {
+        // Compact and visible in Settings > Logs > Redline (the "hud: " prefix is already admitted).
+        src.diagnosticLog.info('hud: diag ' + JSON.stringify(row));
+    });
+    let outcome = 'other';
+    const measuredTick = () => {
+        const a = stats.accepted, r = stats.rejected, u = stats.unchanged;
+        tick();
+        outcome = stats.accepted > a ? 'accepted' : stats.rejected > r ? 'rejected' : stats.unchanged > u ? 'unchanged' :
+            !cr || !cr.ready ? 'notReady' : !layer ? 'noLayer' : paused() ? 'paused' : 'other';
+    };
+    const observe = diagnostic ? timing => {
+        const d = src.data ? src.data() : {};
+        diagnostic.sample(Object.assign({}, timing, {
+            visible: ctx.ui && ctx.ui.isVisible ? !!ctx.ui.isVisible('MAIN') : null,
+            speed: d && d.speed, rpm: d && d.rpm, demo: d && d.demo, outcome
+        }));
+    } : null;
+    const startTimer = () => Perf.start(diagnostic ? measuredTick : tick, fps, monoMs, (s) => {
         log.info('M_Redline HUD pacing: ' + JSON.stringify(Object.assign({}, s, stats)));
         log.info('M_Redline HUD A/B (client offers, not display FPS): ' + JSON.stringify(modes));
         stats = { accepted: 0, rejected: 0, unchanged: 0 };
         modes = {};
-    });
+    }, null, observe);
     const tick = safe('tick', () => {
         diag = bucket(); diag.ticks++; diag.lastAt = monoMs();
         // cluster-render not up (lost, or not yet back): nothing is drawn, so nothing is read from the car either
