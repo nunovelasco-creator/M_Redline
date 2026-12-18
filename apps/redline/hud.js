@@ -1071,7 +1071,7 @@ function start(ctx, src) {
         // 4 times a second by default (setting "Readouts refresh"): power, torque and g change with
         // every sample; faster means more frames sent to the HUD (an options change shows at once)
         const now = Date.now();
-        const ok = JSON.stringify(o);
+        const ok = o;
         if (ok !== ro.o || now - ro.t >= (o.readoutMs || READOUT_MS) || now < ro.t) {
             const off = electricNow() && settings.get('hudLayoutPick') !== 'engine';
             ro.v = readoutsFor(d, gb, o.boost && src.boost ? src.boost() : null, sp, o, Object.assign({}, src.extras ? src.extras() : null, { engineOff: off }));
@@ -1150,9 +1150,11 @@ function start(ctx, src) {
     /** The drawing options from the settings. */
     // the profile of the driving mode; "Play on HUD" plays the one it was asked for
     let playProfile = 'sport';
+    // Three small, read-only option objects: reuse them until a setting actually changes.
+    let cachedOpts = Object.create(null);
     function optsNow() {
-        if (Date.now() < demoUntil) return optsFrom(profileView(settings, playProfile));
-        return optsFrom(settings, driveNow() || 'sport');
+        const profile = Date.now() < demoUntil ? playProfile : profileOf(driveNow() || 'sport', settings);
+        return cachedOpts[profile] || (cachedOpts[profile] = optsFrom(profileView(settings, profile)));
     }
     /** What the driving mode asks of the HUD now ('all', 'lights', 'hide'); "Play on HUD" always shows all. */
     function calm(playing) {
@@ -1220,9 +1222,10 @@ function start(ctx, src) {
         // Compact and visible in Settings > Logs > Redline (the "hud: " prefix is already admitted).
         src.diagnosticLog.info('hud: diag ' + JSON.stringify(row));
     });
-    let outcome = 'other';
+    let outcome = 'other', work = null;
     const measuredTick = () => {
         const a = stats.accepted, r = stats.rejected, u = stats.unchanged;
+        work = { drawMs: null, deltaMs: null, sendMs: null };
         tick();
         outcome = stats.accepted > a ? 'accepted' : stats.rejected > r ? 'rejected' : stats.unchanged > u ? 'unchanged' :
             !cr || !cr.ready ? 'notReady' : !layer ? 'noLayer' : paused() ? 'paused' : 'other';
@@ -1231,7 +1234,8 @@ function start(ctx, src) {
         const d = src.data ? src.data() : {};
         diagnostic.sample(Object.assign({}, timing, {
             visible: ctx.ui && ctx.ui.isVisible ? !!ctx.ui.isVisible('MAIN') : null,
-            speed: d && d.speed, rpm: d && d.rpm, demo: d && d.demo, outcome
+            speed: d && d.speed, rpm: d && d.rpm, demo: d && d.demo, outcome,
+            source: src.hudSourceActivity ? src.hudSourceActivity() : null, work
         }));
     } : null;
     const startTimer = () => Perf.start(diagnostic ? measuredTick : tick, fps, monoMs, (s) => {
@@ -1240,6 +1244,11 @@ function start(ctx, src) {
         stats = { accepted: 0, rejected: 0, unchanged: 0 };
         modes = {};
     }, null, observe);
+    const phase = (key, fn) => {
+        if (!work) return fn();
+        const started = monoMs();
+        try { return fn(); } finally { work[key] = monoMs() - started; }
+    };
     const tick = safe('tick', () => {
         diag = bucket(); diag.ticks++; diag.lastAt = monoMs();
         // cluster-render not up (lost, or not yet back): nothing is drawn, so nothing is read from the car either
@@ -1327,21 +1336,28 @@ function start(ctx, src) {
         // the same inputs draw the same frame: skip it (idle, a steady cruise, no rpm)
         const key = frameKey(f);
         if (!first && key === lastKey) { stats.unchanged++; return; }
-        drawHud(cur, f);
+        phase('drawMs', () => drawHud(cur, f));
         let accepted, bytes = IW * IH * 4, classicBytes = bytes;
         if (first) {
-            accepted = cr.pixels(layer, null, asBuffer(cur.d));
+            accepted = phase('sendMs', () => cr.pixels(layer, null, asBuffer(cur.d)));
         } else {
             const started = monoMs();
-            const classic = changedBoxes(cur.d, prev.d, IW);
             const cost = rs => rs.reduce((n,r) => n + Delta.cost(r),0);
-            classicBytes = cost(classic);
-            const candidate = transport() === 'lossless' ? Delta.boxes(cur.d, prev.d, IW, IH) : classic;
-            const rs = cost(candidate) < classicBytes ? candidate : classic;
+            const rs = phase('deltaMs', () => {
+                if (transport() === 'classic') {
+                    const classic = changedBoxes(cur.d, prev.d, IW);
+                    classicBytes = cost(classic);
+                    return classic;
+                }
+                // Compare exact pixel changes once and derive both layouts from that scan.
+                const diff = Delta.compare(cur.d, prev.d, IW, IH);
+                classicBytes = cost(diff.classic);
+                return cost(diff.lossless) < classicBytes ? diff.lossless : diff.classic;
+            });
             diag.deltaMs += monoMs() - started;
             bytes = cost(rs);
             if (!rs.length) { lastKey = key; stats.unchanged++; return; }
-            accepted = cr.pixels(layer, rs, packRects(cur.d, IW, rs));
+            accepted = phase('sendMs', () => cr.pixels(layer, rs, packRects(cur.d, IW, rs)));
         }
         diag.attempted++; diag.classicBytes += classicBytes;
         if (accepted) { diag.accepted++; diag.bytes += bytes; }
@@ -1440,6 +1456,7 @@ function start(ctx, src) {
 
     const HUD_KEYS = ['hud', 'hudSize', 'hudX', 'hudY', 'hudNavX', 'hudNavY', 'hudNav'];
     settings.onChange(safe('setting', (key) => {
+        cachedOpts = Object.create(null);
         if (key === 'hudFps' && timer) { timer.stop(); timer = startTimer(); log.info('hud: ' + fps() + ' fps target'); return; }
         // the indicators' look: their layer made again (its size, place and colours) with the next frame
         if (/^hudInd/.test(key) || key === 'hudClockUnit') { dropSignals(); return; }

@@ -1,0 +1,41 @@
+name: M_Rline Diag 2.1.38
+on:
+  push:
+    branches: ['candidate/m-rline-diag-2.1.38']
+permissions:
+  contents: write
+jobs:
+  test-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '8.16.2'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: HUD regression tests
+        run: |
+          node kit/tools/test_m_redline_diagnostics.js
+          node kit/tools/test_m_redline_pacing.js
+          node kit/tools/test_redline_lossless_delta.js
+          node kit/tools/test_redline_hud.js
+          node kit/tools/test_redline_hud_cache.js
+          node kit/tools/test_redline_running.js
+          node kit/tools/test_redline_hud_nav.js
+      - name: Build and verify package
+        run: |
+          python3 kit/tools/build.py --store-no-sdk redline
+          tar -tzf dist/redline@2.1.38.tgz > /tmp/redline-files
+          grep -q 'm-hud-diagnostics.js' /tmp/redline-files
+          grep -q 'm-lossless-delta.js' /tmp/redline-files
+          (cd dist && sha256sum redline@2.1.38.tgz > redline-2.1.38.sha256)
+      - name: Publish test prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create m-rline-diag-2.1.38 --target "$GITHUB_SHA" --prerelease --latest=false \
+            --title "M_Rline Diag 2.1.38" \
+            --notes "Test build from Diag 2.1.37. Reuses HUD drawing options and avoids a second image-difference scan in Lossless mode. Adds source, draw, diff and client-handoff timings. Leaves FPS, resolution, resource settings and OEM display guards unchanged. BMW G31 validation pending. Install while parked." \
+            "dist/redline@2.1.38.tgz" dist/redline-2.1.38.sha256

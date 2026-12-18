@@ -454,7 +454,10 @@ async function runRedline(ctx) {
             shareShift(true);
         }
 
+        // Observe dispatched live samples, including repeated values; no polling or queue.
+        let hudSampleSeq = 0, hudSampleAt = null;
         car.onSample((d, t) => {
+            if (!d.demo) { hudSampleSeq++; hudSampleAt = process.hrtime(); }
             if (!G.isNum(d.rpm)) { screenCue = null; Hud.shiftCue(cueState, null, t, 0, 0, 0); return; }
             recent.push([t, d.rpm, d.speed]);
             while (recent.length && t - recent[0][0] > 1200) recent.shift();
@@ -1330,6 +1333,11 @@ async function runRedline(ctx) {
         hud = Hud.start(ctx, {
             // Candidate telemetry uses the bounded, rotating original logger, not QuietLog's 10-minute filter.
             diagnosticLog: diagnosticLog,
+            hudSourceActivity: () => {
+                if (hudSampleAt === null) return null;
+                const age = process.hrtime(hudSampleAt);
+                return { seq: hudSampleSeq, ageMs: age[0] * 1000 + age[1] / 1e6 };
+            },
             // the next turn and lanes while a route runs (null: none here)
             nav: nav,
             data: () => car.data(), shiftPoint, redline, maxRpm, gearbox, knock, fuel, electrical, tyres, downshift,

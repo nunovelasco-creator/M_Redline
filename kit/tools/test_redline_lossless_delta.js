@@ -4,8 +4,24 @@ const D=require('../../apps/redline/m-lossless-delta');
 const w=400,h=130;
 let seed=123456;
 function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed;}
+// Independent reference: one smallest enclosing box per original horizontal band.
+function classicReference(a,b) {
+    const out=[];
+    [[0,20],[20,60],[60,h]].forEach(band=>{
+        let x0=w,x1=-1,y0=h,y1=-1;
+        for(let y=band[0];y<band[1];y++) for(let x=0;x<w;x++){
+            const p=(y*w+x)*4;
+            if(a.readUInt32LE(p)===b.readUInt32LE(p)) continue;
+            x0=Math.min(x,x0); x1=Math.max(x,x1); y0=Math.min(y,y0); y1=Math.max(y,y1);
+        }
+        if(x1>=0) out.push({x:x0,y:y0,w:x1-x0+1,h:y1-y0+1});
+    });
+    return out;
+}
 function check(a,b){
-    const rs=D.boxes(a,b,w,h), result=Buffer.from(b);
+    const diff=D.compare(a,b,w,h);
+    assert.deepStrictEqual(diff.classic, classicReference(a,b));
+    const rs=diff.lossless, result=Buffer.from(b);
     assert(rs.length<=12);
     rs.forEach(r=>{
         assert(r.x>=0&&r.y>=0&&r.w>0&&r.h>0&&r.x+r.w<=w&&r.y+r.h<=h);

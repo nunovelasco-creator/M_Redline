@@ -24,3 +24,9 @@ Stop the vehicle before retrieving logs. Open Settings > Logs > Redline or colle
 - Logs are local, bounded by the existing rotating app logger, with no speed, RPM, navigation route or identifying vehicle data recorded by the diagnostic.
 
 M_Rline Diag retains the technical application ID redline and the previous lossless/Classic transport choices. M_STORE distribution is explicitly experimental; prior release assets are retained. Reinstall the previously qualified stable app if the candidate is not suitable.
+
+## 2.1.38 optimization and timing
+
+Built from M_Rline Diag 2.1.37. The existing independent deadline timer still drops missed frames and reads current state; selected FPS, resources, resolution, layouts and display guards are unchanged. Cache drawing options until settings or profile change, and derive both lossless and classic rectangle choices from a single scan in lossless mode; the transmitted pixels and fallback are unchanged.
+
+`sourceSamples` counts dispatched live car samples in the observed state, not just changed RPM and not upstream bus packets. `maxAgeMs` is the maximum time since the last live sample at observation. `phases` reports [mean ms, max ms, count] for tach drawing, diff selection, and packing/client handoff. It does not measure renderer-to-glass latency.
