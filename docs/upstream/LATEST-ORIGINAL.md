@@ -1,6 +1,6 @@
 # Original documentation — M_Redline
 
-Upstream: [cauliflowermossgrape/idrive7-apps](https://github.com/cauliflowermossgrape/idrive7-apps) · [commit 4974da7d4bfe](https://github.com/cauliflowermossgrape/idrive7-apps/commit/4974da7d4bfe033e7b87cbb506b847e9e66c02f7)
+Upstream: [cauliflowermossgrape/idrive7-apps](https://github.com/cauliflowermossgrape/idrive7-apps) · [commit ae2776251708](https://github.com/cauliflowermossgrape/idrive7-apps/commit/ae2776251708a2aa32d6a78d62c9c619931f39ba)
 
 > Copy of the original documentation. Names, instructions and validation statements refer to the original application, not the M edition. Install the M edition using M_STORE. Credits and licenses retained.
 
@@ -349,7 +349,7 @@ At most four readouts fit the row; past that the last one gives way.
 | Readouts: a place of their own | off by default; on the layouts with a readouts row (Standard, Vector arcade, 80s digital dash, VFD glow): the readouts (and the shift grade) leave the gauge and get their own size (50–200 %) and position, so a big gauge (G80-sized shift lights over BMW's rev bar) no longer puts the boost on the gear (issue #325). At 100 % and no move they sit where they were in the gauge. The directions and the indicators keep clear of them |
 
 *HUD looks → Place* has each part's size and position in one place: pick *Gauge*, *Readouts*, *Indicators* or
-*Directions*; the preview shows the whole HUD picture with every part where it goes, the one you edit outlined.
+*Directions*; the preview shows the whole HUD picture with every part where it goes, the one you edit outlined. Every part's size and place is each setup's own (Sport, Comfort, Hybrid), the directions' corner too (2.1.34).
 
 ### Directions (experimental)
 
